@@ -640,8 +640,11 @@ tbody tr.total td *{font-weight:600}
 .otro-panel{border:1px solid var(--linea)!important;border-left:3px solid var(--morado)!important;border-radius:8px!important;background:var(--papel-os)}
 .otro-resumen,.otro-top b{font-weight:600!important}
 .otro-fila.cab span{font-weight:600!important}
-.res>div.aviso,.res .aviso{padding:10px 12px!important}
+.res>div.aviso,.res .aviso{padding:10px 12px!important;display:block!important}
+.res .aviso [data-marcar-desc]{display:block;margin-top:8px}
 #tbHor td{vertical-align:top}
+@keyframes v-resalta{0%,100%{box-shadow:0 0 0 0 rgba(183,121,31,.0)}50%{box-shadow:0 0 0 4px rgba(183,121,31,.25)}}
+label.check.resaltar{border-color:var(--ambar)!important;background:color-mix(in srgb, var(--ambar) 10%, var(--crema))!important;animation:v-resalta 1.8s ease-in-out infinite}
 .hor-det{display:block;margin-top:2px;font-size:.8rem;color:var(--gris)}
 .hor-det b{color:var(--tinta)}
 
@@ -955,6 +958,7 @@ header{display:flex;flex-direction:column}
 
       <label class="check"><input type="checkbox" id="refri"><span>Trabajé durante el refrigerio</span></label>
       <label class="check"><input type="checkbox" id="feriado"><span>Fue feriado no laborable</span></label>
+      <label class="check" id="cambioWrap" style="display:none"><input type="checkbox" id="cambio"><span id="cambioTxt">Trabajo este domingo y descanso el sábado</span></label>
       <label class="check"><input type="checkbox" id="ddesc"><span>Trabajé en mi día de descanso</span></label>
       <label class="check"><input type="checkbox" id="sust"><span>Me dieron descanso sustitutorio</span></label>
 
@@ -1606,7 +1610,8 @@ function guardarBorrador(){
   var d = {
     fecha: $('fecha').value, ent: $('ent').value, sal: $('sal').value,
     turno: $('turno').value, sueldo: $('sueldo').value, afp: $('afp').value,
-    refri: $('refri').checked, feriado: $('feriado').checked, ddesc: $('ddesc').checked, sust: $('sust').checked
+    refri: $('refri').checked, feriado: $('feriado').checked, ddesc: $('ddesc').checked, sust: $('sust').checked,
+    cambio: $('cambio').checked
   };
   try { localStorage.setItem(k, JSON.stringify(d)); } catch(e){}
 }
@@ -1638,6 +1643,7 @@ function cargarBorrador(){
   $('refri').checked   = !!d.refri;
   $('feriado').checked = !!d.feriado;
   $('ddesc').checked   = !!d.ddesc;
+  $('cambio').checked  = !!d.cambio;
   $('sust').checked    = !!d.sust;
   previa();
   $('avisoBorrador').style.display = 'block';
@@ -1841,6 +1847,16 @@ function diaSiguiente(iso){
   var p = iso.split('-'), x = new Date(+p[0], +p[1]-1, +p[2]+1);
   return x.getFullYear() + '-' + String(x.getMonth()+1).padStart(2,'0') + '-' + String(x.getDate()).padStart(2,'0');
 }
+// ¿registraste el sábado anterior a este domingo? (devuelve la fecha o null)
+function sabadoTrabajado(iso){
+  if (!sesion) return null;
+  var p = iso.split('-'), x = new Date(+p[0], +p[1]-1, +p[2]-1);
+  var s = x.getFullYear() + '-' + String(x.getMonth()+1).padStart(2,'0') + '-' + String(x.getDate()).padStart(2,'0');
+  for (var i = 0; i < registros.length; i++)
+    if (registros[i].claveNombre === sesion.clave && registros[i].fecha === s && registros[i].id !== editandoId) return s;
+  return null;
+}
+
 function trabajoDomingoDespues(iso){
   var s = diaSiguiente(iso);
   for (var i = 0; i < registros.length; i++)
@@ -1848,9 +1864,22 @@ function trabajoDomingoDespues(iso){
   return false;
 }
 
+/* «Trabajo este domingo y descanso el sábado»: el domingo cuenta como día
+   normal de trabajo (no como descanso trabajado). Solo aplica a domingos. */
+function esFinde(w){ return w === 0 || w === 6; }
+function jornadaDe(d){
+  var w = dow(d.fecha), j = JORNADAS[d.turno][w];
+  if (d.cambio && esFinde(w) && j.libre) {
+    var otro = JORNADAS[d.turno][w === 0 ? 6 : 0];       // toma el horario del día que cambió
+    j = otro.libre ? {ini:j.ini, fin:j.fin, brk:j.brk} : otro;
+  }
+  return j;
+}
+
 function calcular(d){
   var w = dow(d.fecha);
-  var j = JORNADAS[d.turno][w];
+  var j = jornadaDe(d);
+  if (d.cambio && esFinde(w)) d.ddesc = false;  // con cambio de turno no es día de descanso
   if (j.libre) d.ddesc = true;                 // día libre de su horario (domingo en Front, o el que configure)
   var descanso = !!d.ddesc || !!d.feriado;     // tu día de descanso o un feriado trabajado
   var rest100  = descanso && !d.sust;          // sin descanso sustitutorio → sobretasa 100%
@@ -1861,17 +1890,27 @@ function calcular(d){
   var r = {dia:DIAS[w], w:w, jor:j, descanso:descanso,
            h25:0, h35:0, hDesc:0, antes:0, despues:0, refri:0, avisos:[]};
 
+  if (d.cambio && esFinde(w)) r.avisos.push('Trabajas este domingo y descansas el sábado: el domingo se calcula como día normal de trabajo.');
   if (j.libre) r.avisos.push(d.turno === 'front'
     ? 'El turno Front no trabaja los domingos: se toma como día de descanso trabajado.'
     : 'En tu horario configurado este día es descanso: se toma como día de descanso trabajado.');
+  // domingo: si ya trabajaste el sábado, este domingo sería tu día libre
+  var sabT = (w === 0 && !descanso && (d.cambio || d.turno === 'am' || d.turno === 'pm')) ? sabadoTrabajado(d.fecha) : null;
+  if (sabT) {
+    var sf = sabT.split('-')[2] + '/' + sabT.split('-')[1];
+    r.alertaLibre = true;
+    r.avisos.unshift(d.cambio
+      ? '<b>Ojo: ya registraste que trabajaste el sábado ' + sf + '</b>, así que no descansaste ese día. Este domingo sería tu día libre: si es así, desmarca «Trabajo este domingo y descanso el sábado» y marca «Trabajé en mi día de descanso».' + ' <button type="button" class="btn mini" data-marcar-desc="1" style="margin-top:8px">Marcar «Trabajé en mi día de descanso»</button>'
+      : '<b>Ojo: ya trabajaste el sábado ' + sf + '</b>. Este domingo sería tu día libre. Si estás trabajando en tu día de descanso, marca «Trabajé en mi día de descanso».' + ' <button type="button" class="btn mini" data-marcar-desc="1" style="margin-top:8px">Marcar «Trabajé en mi día de descanso»</button>');
+  }
   if (rest100) {
     // Día de descanso o feriado trabajado sin compensación: todo el tiempo va al 100%.
     r.hDesc = (fin - ini) / 60;
     r.avisos.push('Sin descanso sustitutorio: pago del día + sobretasa 100% (D.Leg. 713).');
   } else {
     if (descanso) r.avisos.push('Con descanso sustitutorio: se compensa con otro día libre, sin sobretasa. Solo lo que esté fuera de tu horario cuenta como sobretiempo.');
-    if (w === 0 && !descanso && (d.turno === 'am' || d.turno === 'pm')) r.avisos.push('Domingo rotativo: al trabajar este domingo, tu descanso de la semana es el sábado.');
-    if (w === 6 && !descanso && (d.turno === 'am' || d.turno === 'pm') && sesion && trabajoDomingoDespues(d.fecha))
+    if (w === 0 && !descanso && !d.cambio && !sabT && (d.turno === 'am' || d.turno === 'pm')) r.avisos.push('Domingo rotativo: al trabajar este domingo, tu descanso de la semana es el sábado.');
+    if (w === 6 && !descanso && !d.cambio && (d.turno === 'am' || d.turno === 'pm') && sesion && trabajoDomingoDespues(d.fecha))
       r.avisos.push('Ya registraste el domingo de este fin de semana, así que este sábado es tu descanso. Si trabajaste, marca «Trabajé en mi día de descanso».');
     r.antes   = Math.max(0, aMin(j.ini) - ini);
     r.despues = Math.max(0, fin - aMin(j.fin));
@@ -1917,6 +1956,7 @@ function leer(){
     sal:    $('sal').value,
     refri:  $('refri').checked,
     feriado:$('feriado').checked, ddesc:$('ddesc').checked,
+    cambio: $('cambio').checked && dow($('fecha').value) === 0,
     sust:   $('sust').checked
   };
 }
@@ -1927,16 +1967,18 @@ function leer(){
    ============================================================ */
 function renderCalculo(d, opts){
   opts = opts || {};
+  if ($('cambioWrap')) pintarCambio();
   if ($('otroPanel')) $('otroPanel').style.display = $('turno').value === 'otro' ? '' : 'none';
   var box = $('res');
 
   if (!d) {
+    $('ddesc').parentNode.classList.remove('resaltar');
     $('horario').value = '—';
     box.innerHTML = '<div class="vacio"><span class="ic">»»»</span>Elige tu turno y completa fecha, entrada y salida.</div>';
     return;
   }
 
-  var j = JORNADAS[d.turno][dow(d.fecha)];
+  var j = jornadaDe(d);
   $('horario').value = j.libre
     ? DIAS[dow(d.fecha)] + (d.turno === 'front'
         ? ' · día de descanso (Front trabaja de lunes a sábado, 09:00 a 18:00)'
@@ -1945,6 +1987,7 @@ function renderCalculo(d, opts){
       (j.brk ? ' (refrigerio ' + j.brk + ' min)' : ' (sin refrigerio)');
 
   var r = calcular(d), p = pagar(r, d.sueldo, d.sust);
+  $('ddesc').parentNode.classList.toggle('resaltar', !!r.alertaLibre);
   var ta = TASAS[d.afp], desc = p.bruto * ta.t, neto = p.bruto - desc, k = 0, h = '';
   function li(cls, izq, der){
     return '<div class="' + cls + '" style="animation-delay:' + (k++ * 32) + 'ms"><span>' +
@@ -1978,6 +2021,7 @@ function renderCalculo(d, opts){
 
   h += li('', r.dia + (d.feriado ? ' <span class="tag dsc">Feriado</span>' : '') +
     (d.ddesc ? ' <span class="tag dsc">Mi descanso</span>' : '') +
+    (d.cambio ? ' <span class="tag dsc">Descanso el sábado</span>' : '') +
     (r.cruzaMedianoche ? ' <span class="tag dsc">Cruza medianoche</span>' : ''),
     r.jor.ini + ' – ' + (opts.live ? 'ahora' : r.jor.fin));
   h += li('sub', 'Tiempo normal trabajado (sin el extra)', r.trab.toFixed(2) + ' h');
@@ -2032,7 +2076,7 @@ function calcularRegistro(d){
     inst:INST, nombre:d.nombre, claveNombre:normalizar(d.nombre), turno:d.turno, fecha:d.fecha, dia:r.dia,
     jor:r.jor.ini + '–' + r.jor.fin, real:d.ent + '–' + d.sal,
     h25:r.h25, h35:r.h35, hDesc:r.hDesc, horas:r.horas,
-    sust:d.sust, feriado:d.feriado, ddesc:!!d.ddesc, refri:!!d.refri,
+    sust:d.sust, feriado:d.feriado, ddesc:!!d.ddesc, refri:!!d.refri, cambio:!!d.cambio,
     bruto:p.bruto, neto:p.bruto * (1 - TASAS[d.afp].t)
   };
 }
@@ -2057,7 +2101,7 @@ function entrarEdicion(id){
   if (!r || !sesion || r.claveNombre !== sesion.clave) return;
   var par = r.real.split('–');
   $('turno').value = r.turno; $('fecha').value = r.fecha; $('ent').value = par[0]; $('sal').value = par[1];
-  $('refri').checked = !!r.refri; $('feriado').checked = !!r.feriado; $('ddesc').checked = !!r.ddesc; $('sust').checked = !!r.sust;
+  $('refri').checked = !!r.refri; $('feriado').checked = !!r.feriado; $('ddesc').checked = !!r.ddesc; $('sust').checked = !!r.sust; $('cambio').checked = !!r.cambio;
   editandoId = id;
   $('editFecha').textContent = fechaLarga(r.fecha);
   pintarEdicion(); previa();
@@ -2067,7 +2111,7 @@ function salirEdicion(limpiar){
   editandoId = null; pintarEdicion();
   if (limpiar) {
     $('ent').value = ''; $('sal').value = '';
-    $('refri').checked = $('feriado').checked = $('ddesc').checked = $('sust').checked = false;
+    $('refri').checked = $('feriado').checked = $('ddesc').checked = $('sust').checked = $('cambio').checked = false;
     previa();
   }
 }
@@ -2182,7 +2226,7 @@ function pintar(){
     var esTuyo = sesion && r.claveNombre === sesion.clave;
     h += '<tr style="animation-delay:' + Math.min(i * 30, 400) + 'ms">' +
       '<td><b>' + r.fecha.slice(8) + '/' + r.fecha.slice(5,7) + '</b></td>' +
-      '<td>' + r.dia + (r.feriado ? ' <span class="tag dsc">Fer.</span>' : '') + (r.ddesc ? ' <span class="tag dsc">Desc.</span>' : '') + '</td>' +
+      '<td>' + r.dia + (r.feriado ? ' <span class="tag dsc">Fer.</span>' : '') + (r.ddesc ? ' <span class="tag dsc">Desc.</span>' : '') + (r.cambio ? ' <span class="tag dsc">Cambio</span>' : '') + '</td>' +
       '<td>' + esc(r.nombre) +
         (esTuyo ? ' <span class="tag" style="background:var(--teal);color:#fff">Tú</span>' : '') + '</td>' +
       '<td style="color:var(--gris)">' + r.jor + '</td>' +
@@ -2421,7 +2465,8 @@ function observaciones(r){
 
   if (r.feriado) o.push('Feriado trabajado' + (r.sust ? ' (con descanso sustitutorio)' : ' (sin descanso sustitutorio)'));
   if (r.ddesc)   o.push('Día de descanso trabajado' + (r.sust ? ' (con descanso sustitutorio)' : ' (sin descanso sustitutorio)'));
-  if (r.dia === 'Domingo' && !esDescanso) o.push('Domingo rotativo (descansa el sábado de esa semana)');
+  if (r.cambio) o.push('Trabajó el domingo y descansó el sábado (se calcula como día normal)');
+  else if (r.dia === 'Domingo' && !esDescanso) o.push('Domingo rotativo (descansa el sábado de esa semana)');
 
   if (esDescanso && !compensado) {
     o.push('Todo el tiempo trabajado cuenta como sobretiempo: de ' + par[0] + ' a ' + par[1] + ' (' + fmtMin(sa - e) + ')');
@@ -2670,12 +2715,37 @@ armarJornadaOtro();
 leerHorarioLocal();
 pintarPanelOtro();
 
-var ids = ['fecha','ent','sal','turno','sueldo','afp','refri','feriado','ddesc','sust'];
+/* ---------- casilla «cambio con un compañero» (solo sábado y domingo) ---------- */
+function pintarCambio(){
+  var f = $('fecha').value, w = f ? dow(f) : -1, ok = w === 0;   // solo los domingos
+  $('cambioWrap').style.display = ok ? '' : 'none';
+  if (!ok) $('cambio').checked = false;
+  // con cambio de turno, este día no es descanso
+  $('ddesc').disabled = $('cambio').checked;
+  if ($('cambio').checked) $('ddesc').checked = false;
+  $('ddesc').parentNode.style.opacity = $('cambio').checked ? '.5' : '';
+}
+$('res').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-marcar-desc]') : null;
+  if (!b) return;
+  $('cambio').checked = false;
+  $('ddesc').disabled = false;
+  $('ddesc').checked = true;
+  pintarCambio();
+  previa();
+});
+['fecha','cambio'].forEach(function(id){
+  $(id).addEventListener('change', pintarCambio);
+  $(id).addEventListener('input', pintarCambio);
+});
+
+var ids = ['fecha','ent','sal','turno','sueldo','afp','refri','feriado','ddesc','sust','cambio'];
 for (var i = 0; i < ids.length; i++) {
   $(ids[i]).addEventListener('change', previa);
   $(ids[i]).addEventListener('input', previa);
 }
 $('fecha').value = fechaHoyLocal();
+pintarCambio();
 mostrarPanelOtro();
 previa();     // la calculadora del día funciona aunque Firebase no cargue
 
