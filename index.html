@@ -641,6 +641,9 @@ tbody tr.total td *{font-weight:600}
 .otro-resumen,.otro-top b{font-weight:600!important}
 .otro-fila.cab span{font-weight:600!important}
 .res>div.aviso,.res .aviso{padding:10px 12px!important}
+#tbHor td{vertical-align:top}
+.hor-det{display:block;margin-top:2px;font-size:.8rem;color:var(--gris)}
+.hor-det b{color:var(--tinta)}
 
 /* selector de institución */
 .inst-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 22px;padding:5px;background:var(--crema);border:1px solid var(--linea);border-radius:8px}
@@ -1095,13 +1098,12 @@ header{display:flex;flex-direction:column}
     <h3>Horarios configurados</h3>
     <div class="tabla">
       <table>
-        <thead><tr><th>Día</th><th>Turno mañana</th><th>Turno tarde</th><th>Front</th><th>Refrigerio</th><th class="num">Horas efectivas</th></tr></thead>
+        <thead><tr><th>Día</th><th>Turno mañana</th><th>Turno tarde</th><th>Front</th></tr></thead>
         <tbody id="tbHor"></tbody>
       </table>
     </div>
     <div class="aviso w">
-      <b>Sábados y domingos no hay refrigerio.</b> De lunes a viernes se descuenta 1 hora
-      en ambos turnos. La semana suma <b>48 horas efectivas</b> (8.5 × 5 + 5.5), el tope legal.<br><br>
+      <b>Turnos mañana y tarde:</b> de lunes a viernes se descuenta 1 hora de refrigerio; sábados y domingos no hay refrigerio. La semana suma <b>48 horas efectivas</b> (8.5 × 5 + 5.5), el tope legal.<br><br>
       <b>Front:</b> de lunes a sábado de 09:00 a 18:00, con 1 hora de refrigerio todos esos días
       (8 h × 6 = <b>48 horas efectivas</b>). El domingo es su descanso: si lo trabaja, se calcula como día de descanso trabajado.<br><br>
       <b>¿No es tu horario?</b> En «Turno» elige «No es mi horario» y configura tus días, horas y refrigerio. Las horas extra se calculan con ese horario.<br><br>
@@ -2348,26 +2350,29 @@ function pintar(){
    TABLA DE HORARIOS
    ============================================================ */
 (function(){
-  var orden = [1,2,3,4,5,6,0], h = '';
-  for (var i = 0; i < orden.length; i++) {
-    var d = orden[i], a = JORNADAS.am[d], p = JORNADAS.pm[d], fr = JORNADAS.front[d];
-    var ef = ((aMin(a.fin) - aMin(a.ini) - a.brk) / 60).toFixed(1);
-    var efF = fr.libre ? '0.0' : ((aMin(fr.fin) - aMin(fr.ini) - fr.brk) / 60).toFixed(1);
-    h += '<tr style="animation-delay:' + (i * 55) + 'ms">' +
-      '<td><b>' + (d === 1 ? 'Lunes a viernes' : DIAS[d]) + '</b>' +
-        (d === 0 ? ' <span class="tag dsc">Rotativo</span>' : '') + '</td>' +
-      (a.ini === p.ini && a.fin === p.fin
-        ? '<td colspan="2" style="text-align:center"><b>Ambos turnos</b> · ' + a.ini + ' – ' + a.fin + '</td>'
-        : '<td>' + a.ini + ' – ' + a.fin + '</td><td>' + p.ini + ' – ' + p.fin + '</td>') +
-      '<td>' + (fr.libre ? '<span class="tag dsc">Descanso</span>' : fr.ini + ' – ' + fr.fin) + '</td>' +
-      '<td>' + (a.brk ? a.brk + ' min' : '<b>sin refrigerio</b>') +
-        (!fr.libre && fr.brk !== a.brk ? '<br><span style="opacity:.75">Front: ' + fr.brk + ' min</span>' : '') + '</td>' +
-      '<td class="num"><b>' + ef + '</b>' +
-        (efF !== ef ? '<br><span style="opacity:.75">Front: ' + efF + '</span>' : '') + '</td></tr>';
-    if (d === 1) i += 4;                       // lunes a viernes en una sola fila
+  // una columna por turno: horario, refrigerio y horas efectivas en la misma celda
+  var turnos = ['am', 'pm', 'front'], filas = [[1, 'Lunes a viernes'], [6, 'Sábado'], [0, 'Domingo']];
+  var tot = {am:0, pm:0, front:0}, h = '';
+  function ef(j){ return (aMin(j.fin) - aMin(j.ini) - j.brk) / 60; }
+  function celda(j){
+    if (j.libre) return '<td><span class="tag dsc">Descanso</span></td>';
+    return '<td><b>' + j.ini + ' – ' + j.fin + '</b>' +
+      '<span class="hor-det">' + (j.brk ? 'Refrigerio ' + j.brk + ' min' : 'Sin refrigerio') +
+      ' · <b>' + ef(j).toFixed(1) + ' h</b> efectivas</span></td>';
   }
-  h += '<tr class="total"><td colspan="5"><b>TOTAL SEMANAL (lunes a sábado)</b></td>' +
-       '<td class="num rojo"><b>48.0</b></td></tr>';
+  for (var i = 0; i < filas.length; i++) {
+    var d = filas[i][0];
+    h += '<tr style="animation-delay:' + (i * 55) + 'ms"><td><b>' + filas[i][1] + '</b>' +
+      (d === 0 ? ' <span class="tag dsc">Rotativo</span>' : '') + '</td>';
+    for (var k = 0; k < turnos.length; k++) {
+      var j = JORNADAS[turnos[k]][d];
+      h += celda(j);
+      if (d !== 0 && !j.libre) tot[turnos[k]] += ef(j) * (d === 1 ? 5 : 1);
+    }
+    h += '</tr>';
+  }
+  h += '<tr class="total"><td><b>Total semanal</b><span class="hor-det">lunes a sábado</span></td>' +
+       turnos.map(function(t){ return '<td class="rojo"><b>' + tot[t].toFixed(1) + ' h</b></td>'; }).join('') + '</tr>';
   $('tbHor').innerHTML = h;
 })();
 
