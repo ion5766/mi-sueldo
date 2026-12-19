@@ -996,7 +996,7 @@ header{display:flex;flex-direction:column}
       </div>
 
       <div class="panel-admin-bloque">
-        <b>Temporada de matrícula</b>
+        <b>Temporada de matrícula · <span class="instNombre">SISE Instituto Superior</span></b>
         <p>Define el rango de fechas de la campaña. Mientras esté activa, cada asesor verá un
         recordatorio con su avance al entrar.</p>
         <div class="fila" style="margin:0">
@@ -1017,7 +1017,7 @@ header{display:flex;flex-direction:column}
       </div>
 
       <div class="panel-admin-bloque" id="bloqueHistorial">
-        <b>Historial de temporadas</b>
+        <b>Historial de temporadas · <span class="instNombre">SISE Instituto Superior</span></b>
         <p>Guarda una copia de la temporada actual (todos los registros de todos los asesores) para poder consultarla cuando quieras, por ejemplo en febrero. Después te preguntaré si quieres borrar los registros para empezar la siguiente temporada de cero.</p>
         <div class="campo" style="margin:0 0 10px"><label>Nombre de la temporada</label>
           <input type="text" id="histNombre" maxlength="60" placeholder="Ej: Matrícula oct–nov 2026"></div>
@@ -1375,7 +1375,9 @@ var perfilAplicado = false; // evita reaplicar sueldo/afp/turno del perfil más 
 var borradorActivo = false; // true si hay un borrador sin guardar restaurado en el formulario
 var filtroAsesor = '';  // texto normalizado para filtrar tablas por asesor
 var modoAdmin = false;  // se activa con la clave maestra, no se guarda entre sesiones
-var temporada = null;   // {inicio, fin, activa} de config/temporada
+var temporada = null;   // {inicio, fin, activa} de la institución elegida
+var temporadas = {sise:null, ucsur:null};   // cada institución tiene su propia temporada
+function docTemporada(k){ return (k || INST) === 'sise' ? 'temporada' : 'temporada_' + (k || INST); }   // SISE sigue usando config/temporada
 
 // dice si un asesor (por su clave normalizada) tiene su monto en público.
 // por defecto es público: si nunca tocó el interruptor, se ve.
@@ -1709,7 +1711,8 @@ function pintarTemporadaEstado(){
     $('tempFin').value = temporada.fin;
   } else {
     box.style.display = 'block';
-    box.innerHTML = 'No hay una temporada de matrícula activa por ahora.';
+    box.innerHTML = 'No hay una temporada de matrícula activa para ' + INSTITUCIONES[INST].largo + '.';
+    $('tempInicio').value = ''; $('tempFin').value = '';
   }
 }
 
@@ -1778,7 +1781,7 @@ function intentarRecordatorio(){
   var hoy = fechaHoyLocal();
   if (hoy < temporada.inicio || hoy > temporada.fin) return;
 
-  var flagKey = 'sise_recordatorio_' + sesion.clave;
+  var flagKey = 'sise_recordatorio_' + (INST === 'sise' ? '' : INST + '_') + sesion.clave;
   var ahora = Date.now();
   try {
     var ultimo = parseInt(localStorage.getItem(flagKey) || '0', 10);
@@ -1816,18 +1819,18 @@ $('guardarTemporada').onclick = function(){
   var ini = $('tempInicio').value, fin = $('tempFin').value;
   if (!ini || !fin) return alert('Completa las dos fechas.');
   if (fin < ini) return alert('La fecha de fin no puede ser antes que la de inicio.');
-  db.collection('config').doc('temporada').set({
+  db.collection('config').doc(docTemporada()).set({
     inicio: ini, fin: fin, activa: true,
     actualizado: firebase.firestore.FieldValue.serverTimestamp()
   }).then(function(){
-    alert('Temporada guardada: del ' + fechaLarga(ini) + ' al ' + fechaLarga(fin) + '.');
+    alert('Temporada de ' + INSTITUCIONES[INST].largo + ' guardada: del ' + fechaLarga(ini) + ' al ' + fechaLarga(fin) + '.');
   }).catch(function(e){ alert('No se pudo guardar: ' + e.message); });
 };
 
 $('quitarTemporada').onclick = function(){
   if (!FIREBASE_LISTO) return alert('Sin conexión con la base de datos.');
-  if (!confirm('¿Quitar la temporada activa? Los asesores dejarán de ver el recordatorio.')) return;
-  db.collection('config').doc('temporada').delete()
+  if (!confirm('¿Quitar la temporada activa de ' + INSTITUCIONES[INST].largo + '? Sus asesores dejarán de ver el recordatorio.')) return;
+  db.collection('config').doc(docTemporada()).delete()
     .catch(function(e){ alert('No se pudo quitar: ' + e.message); });
 };
 
@@ -2533,6 +2536,8 @@ function pintarInst(){
   $('pieInst').textContent = inf.corto;
   $('pieInstDesc').textContent = INST === 'sise' ? 'Instituto Superior' : '· Universidad Científica del Sur';
   document.title = inf.corto + ' » Horas Extra';
+  var ns = document.querySelectorAll('.instNombre');
+  for (var j = 0; j < ns.length; j++) ns[j].textContent = inf.largo;
   var ops = document.querySelectorAll('.inst-op');
   for (var i = 0; i < ops.length; i++) {
     var on = ops[i].getAttribute('data-inst') === INST;
@@ -2546,7 +2551,10 @@ function cambiarInst(k){
   INST = k;
   try { localStorage.setItem('sise_institucion', k); } catch(e){}
   filtrarInst();
+  temporada = temporadas[INST];
   pintarInst();
+  pintarTemporadaEstado();
+  pintarTemporadaBanner();
   recalcNetos();
   pintar();
   for (var i = 0; i < alCambiarInst.length; i++) { try { alCambiarInst[i](); } catch(e){ console.error(e); } }
@@ -2704,14 +2712,19 @@ window.onFirebaseListo = function(){
     pintar();
   }, function(e){ /* si esto falla, simplemente no se muestran montos ajenos */ });
 
-  // escucha la configuración de la temporada de matrícula
-  db.collection('config').doc('temporada').onSnapshot(function(doc){
-    temporada = doc.exists ? doc.data() : null;
-    temporadaListo = true;
-    pintarTemporadaEstado();
-    pintarTemporadaBanner();
-    intentarRecordatorio();
-  }, function(e){ temporadaListo = true; });
+  // escucha la temporada de matrícula de cada institución (cada una tiene la suya)
+  Object.keys(temporadas).forEach(function(k){
+    db.collection('config').doc(docTemporada(k)).onSnapshot(function(doc){
+      temporadas[k] = doc.exists ? doc.data() : null;
+      if (k !== INST) return;
+      temporada = temporadas[k];
+      temporadaListo = true;
+      pintarTemporadaEstado();
+      pintarTemporadaBanner();
+      intentarRecordatorio();
+      if (typeof pintar === 'function') pintar();
+    }, function(e){ if (k === INST) temporadaListo = true; });
+  });
 };
 
 // esto se ejecuta si ni el CDN principal ni el alterno pudieron cargar Firebase
@@ -3203,7 +3216,8 @@ window.SISE_FX = {lluvia: function(){}};
   function tempActiva(){
     return (typeof temporada !== 'undefined' && temporada && temporada.activa && temporada.inicio && temporada.fin) ? temporada : null;
   }
-  function idTemp(t){ return t.inicio + '|' + t.fin; }
+  function idTemp(t){ return (INST === 'sise' ? '' : INST + '|') + t.inicio + '|' + t.fin; }
+  function mk(c){ return INST === 'sise' ? c : c + '_' + INST; }   // metaValor / metaValor_ucsur …
   function parseISO(iso){ var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function misRegsTemp(t){
     return registros.filter(function(r){ return r.claveNombre === sesion.clave && r.fecha >= t.inicio && r.fecha <= t.fin; });
@@ -3287,14 +3301,14 @@ window.SISE_FX = {lluvia: function(){}};
         '<div class="meta-frase">Cuando haya una temporada de matrícula activa podrás poner aquí tu meta en soles, y la web te dirá cuántas horas extra y cuántos días necesitas para alcanzarla</div></div>';
     } else {
       var pf = preferencias[sesion.clave] || {}, titulo = 'Mi meta de la temporada · ' + fechaBonita(t.inicio) + ' → ' + fechaBonita(t.fin);
-      if (!(pf.metaTemp === idTemp(t) && +pf.metaValor > 0)) {
+      if (!(pf[mk('metaTemp')] === idTemp(t) && +pf[mk('metaValor')] > 0)) {
         var b = baseTemp(t);
         html = '<div class="meta-ico"></div><div class="meta-cuerpo"><div class="meta-tit">' + titulo + '</div>' +
           '<div class="meta-frase">Ponte una meta en soles para esta temporada y te diré cuántas horas extra y cuántos días necesitas. ' +
           (b.nd ? 'Hasta ahora llevas ' + soles2(b.neto) + ' netos.' : 'Aún no tienes registros en esta temporada.') + '</div></div>' +
           '<button type="button" class="btn mini" data-meta="1">Poner mi meta</button>';
       } else {
-        var m = calcMeta(t, +pf.metaValor), pct = Math.round(m.pct);
+        var m = calcMeta(t, +pf[mk('metaValor')]), pct = Math.round(m.pct);
         var pool = pct >= 100 ? META.p100 : pct >= 75 ? META.p75 : pct >= 50 ? META.p50 : pct >= 25 ? META.p25 : META.p0;
         var frase = pool[(Math.floor(Date.now() / 864e5) + pool.length * 7) % pool.length].replace('{falta}', soles2(m.falta));
         cls += pct >= 100 ? ' lograda' : '';
@@ -3331,7 +3345,7 @@ window.SISE_FX = {lluvia: function(){}};
   function abrirMeta(){
     var t = tempActiva();
     if (!sesion || !t) return;
-    var pf = preferencias[sesion.clave] || {}, propia = pf.metaTemp === idTemp(t) && +pf.metaValor > 0, b = baseTemp(t);
+    var pf = preferencias[sesion.clave] || {}, propia = pf[mk('metaTemp')] === idTemp(t) && +pf[mk('metaValor')] > 0, b = baseTemp(t);
     var ov = document.createElement('div'); ov.className = 'avisopop-ov';
     ov.innerHTML = '<div class="avisopop" style="text-align:left"><div style="text-align:center"><div class="ap-em"></div></div>' +
       '<h3 style="text-align:center">Mi meta de la temporada</h3>' +
@@ -3344,7 +3358,7 @@ window.SISE_FX = {lluvia: function(){}};
       (propia ? '<p style="text-align:center;margin:14px 0 0"><button type="button" class="btn x mini mQuitar">Quitar mi meta</button></p>' : '') + '</div>';
     document.body.appendChild(ov);
     var inp = ov.querySelector('.mValor');
-    if (propia) inp.value = pf.metaValor;
+    if (propia) inp.value = pf[mk('metaValor')];
     function cerrar(){ ov.remove(); }
     function guardar(datos){
       if (!FIREBASE_LISTO) return alert('Sin conexión con la base de datos.');
@@ -3358,12 +3372,14 @@ window.SISE_FX = {lluvia: function(){}};
       var v = parseFloat(inp.value);
       if (!(v > 0)) return alert('Escribe un monto mayor que cero.');
       var del = firebase.firestore.FieldValue.delete();
-      guardar({metaValor: v, metaTemp: idTemp(t), metaTipo: del});
+      var o = {}; o[mk('metaValor')] = v; o[mk('metaTemp')] = idTemp(t); o[mk('metaTipo')] = del;
+      guardar(o);
     };
     var q = ov.querySelector('.mQuitar');
     if (q) q.onclick = function(){
       var del = firebase.firestore.FieldValue.delete();
-      guardar({metaValor: del, metaTemp: del, metaTipo: del});
+      var o = {}; o[mk('metaValor')] = del; o[mk('metaTemp')] = del; o[mk('metaTipo')] = del;
+      guardar(o);
     };
   }
 
