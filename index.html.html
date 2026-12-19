@@ -643,6 +643,16 @@ tbody tr.total td *{font-weight:600}
 .otro-resumen,.otro-top b{font-weight:600!important}
 .otro-fila.cab span{font-weight:600!important}
 .res>div.aviso,.res .aviso{padding:10px 12px!important}
+
+/* selector de institución */
+.inst-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 22px;padding:5px;background:var(--crema);border:1px solid var(--linea);border-radius:8px}
+.inst-et{font-size:.78rem;font-weight:500;color:var(--gris);padding:0 8px 0 6px}
+.inst-op{flex:1 1 220px;border:1px solid transparent;background:transparent;color:var(--gris-os);border-radius:6px;padding:9px 14px;font-size:.9rem;font-weight:500!important;cursor:pointer;text-align:center}
+.inst-op:hover{background:var(--papel-os);color:var(--tinta)}
+.inst-op.on{background:var(--papel-os);border-color:var(--linea);color:var(--tinta);font-weight:600!important;box-shadow:inset 0 -2px 0 var(--rojo)}
+/* colores de la Científica: azul con detalle naranja */
+html[data-inst="ucsur"]{--rojo:#1A56C4;--rojo-os:#123F94;--rojo-cl:#F08A24}
+html[data-inst="ucsur"] .marca{letter-spacing:.02em!important}
 </style>
 <style id="duo-oscuro">
 /* ===== ESTILO FORMAL · modo oscuro (se desactiva en modo claro) ===== */
@@ -671,6 +681,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(127,167,209,.2
 .tag.otro,.tag.dsc{background:rgba(163,151,214,.18)!important;color:#CFC7EE!important}
 .pod.o1{border-top-color:#C9A54A!important}.pod.o2{border-top-color:#9AA1AD!important}.pod.o3{border-top-color:#B88358!important}
 .duo-toast{box-shadow:0 10px 30px rgba(0,0,0,.5)!important}
+html[data-inst="ucsur"]{--rojo:#3E7BE0;--rojo-os:#2C63C2;--rojo-cl:#F39A45}
 .login-overlay{background:rgba(0,0,0,.65)!important}
 </style>
 <script>/* modo claro por defecto: el oscuro solo si la persona lo eligió */(function(){var o=false;try{o=localStorage.getItem('sise_tema')==='oscuro'}catch(e){}if(!o)document.getElementById('duo-oscuro').disabled=true})();</script>
@@ -822,8 +833,8 @@ header{display:flex;flex-direction:column}
 <header>
   <div class="head-in">
     <div class="marca-wrap">
-      <span class="marca">SISE<span class="chev">»</span></span>
-      <span class="desc">Instituto Superior</span>
+      <span class="marca" id="marcaTxt">SISE<span class="chev">»</span></span>
+      <span class="desc" id="marcaDesc">Instituto Superior</span>
     </div>
     <div class="sello">
       <b>Horas Extra</b>
@@ -833,6 +844,12 @@ header{display:flex;flex-direction:column}
 </header>
 
 <div class="wrap">
+
+  <div class="inst-bar" role="tablist" aria-label="Institución">
+    <span class="inst-et">Institución</span>
+    <button type="button" class="inst-op" role="tab" data-inst="sise">SISE Instituto Superior</button>
+    <button type="button" class="inst-op" role="tab" data-inst="ucsur">Universidad Científica del Sur</button>
+  </div>
 
   <div class="aviso w anim" id="avisoConexion" style="display:none;margin:0 0 22px">
     <b>No se pudo conectar con la base de datos.</b> Puedes seguir usando la calculadora,
@@ -1168,7 +1185,7 @@ header{display:flex;flex-direction:column}
 
 <div class="pie">
   <span class="ch">»»»»»»»</span><br>
-  <b>SISE</b> Instituto Superior — Herramienta de estimación.<br>
+  <b id="pieInst">SISE</b> <span id="pieInstDesc">Instituto Superior</span> — Herramienta de estimación.<br>
   No reemplaza el cálculo oficial de Gestión Humana.
 </div>
 
@@ -1305,7 +1322,24 @@ var TASAS = {
   ninguno:  {n:'Sin sistema',   t:0}
 };
 
-var registros = [];   // ahora se llena desde Firestore, no a mano
+var registros = [];   // registros de la institución elegida (los demás quedan en registrosTodos)
+var registrosTodos = [];
+
+/* ============================================================
+   INSTITUCIÓN — SISE y Universidad Científica del Sur comparten la
+   web, pero cada una ve solo sus registros, ranking y totales.
+   Los registros antiguos (sin campo «inst») son de SISE.
+   ============================================================ */
+var INSTITUCIONES = {
+  sise:  {corto:'SISE',       marca:'SISE<span class="chev">»</span>', desc:'Instituto Superior',             largo:'SISE Instituto Superior'},
+  ucsur: {corto:'Científica', marca:'CIENTÍFICA',                      desc:'Universidad Científica del Sur', largo:'Universidad Científica del Sur'}
+};
+var INST = 'sise';
+try { if (INSTITUCIONES[localStorage.getItem('sise_institucion')]) INST = localStorage.getItem('sise_institucion'); } catch(e){}
+document.documentElement.setAttribute('data-inst', INST);
+var alCambiarInst = [];   // otras partes de la web se enganchan aquí
+function instDe(r){ return (r && r.inst) || 'sise'; }
+function filtrarInst(){ registros = registrosTodos.filter(function(r){ return instDe(r) === INST; }); }
 
 /* ---------- utilidades ---------- */
 function $(id){ return document.getElementById(id); }
@@ -1992,7 +2026,7 @@ function recalcNetos(){
 function calcularRegistro(d){
   var r = calcular(d), p = pagar(r, d.sueldo, d.sust);
   return {
-    nombre:d.nombre, claveNombre:normalizar(d.nombre), turno:d.turno, fecha:d.fecha, dia:r.dia,
+    inst:INST, nombre:d.nombre, claveNombre:normalizar(d.nombre), turno:d.turno, fecha:d.fecha, dia:r.dia,
     jor:r.jor.ini + '–' + r.jor.fin, real:d.ent + '–' + d.sal,
     h25:r.h25, h35:r.h35, hDesc:r.hDesc, horas:r.horas,
     sust:d.sust, feriado:d.feriado, ddesc:!!d.ddesc, refri:!!d.refri,
@@ -2490,6 +2524,39 @@ document.addEventListener('click', function(e){
 /* ============================================================
    ARRANQUE
    ============================================================ */
+/* ---------- selector de institución ---------- */
+function pintarInst(){
+  var inf = INSTITUCIONES[INST];
+  document.documentElement.setAttribute('data-inst', INST);
+  $('marcaTxt').innerHTML = inf.marca;
+  $('marcaDesc').textContent = inf.desc;
+  $('pieInst').textContent = inf.corto;
+  $('pieInstDesc').textContent = INST === 'sise' ? 'Instituto Superior' : '· Universidad Científica del Sur';
+  document.title = inf.corto + ' » Horas Extra';
+  var ops = document.querySelectorAll('.inst-op');
+  for (var i = 0; i < ops.length; i++) {
+    var on = ops[i].getAttribute('data-inst') === INST;
+    ops[i].classList.toggle('on', on);
+    ops[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+}
+function cambiarInst(k){
+  if (!INSTITUCIONES[k] || k === INST) return;
+  if (typeof editandoId !== 'undefined' && editandoId) salirEdicion(false);
+  INST = k;
+  try { localStorage.setItem('sise_institucion', k); } catch(e){}
+  filtrarInst();
+  pintarInst();
+  recalcNetos();
+  pintar();
+  for (var i = 0; i < alCambiarInst.length; i++) { try { alCambiarInst[i](); } catch(e){ console.error(e); } }
+}
+document.querySelector('.inst-bar').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.inst-op') : null;
+  if (b) cambiarInst(b.getAttribute('data-inst'));
+});
+pintarInst();
+
 /* ---------- panel «No es mi horario» ---------- */
 function claveHorarioOtro(){ return 'sise_horario_otro' + (sesion ? '_' + sesion.clave : ''); }
 
@@ -2608,9 +2675,10 @@ window.onFirebaseListo = function(){
 
   // escucha Firestore en tiempo real: cualquier cambio (tuyo o de otra persona) repinta todo
   coleccion.orderBy('fecha').onSnapshot(function(snap){
-    registros = snap.docs.map(function(doc){
+    registrosTodos = snap.docs.map(function(doc){
       var d = doc.data(); d.id = doc.id; return d;
     });
+    filtrarInst();
     regsListos = true;
     recalcNetos();
     pintar();
@@ -2676,7 +2744,7 @@ if ('IntersectionObserver' in window) {
 <script>
 /* ===== DUO: frases motivadoras, cambios de puesto y celebraciones ===== */
 (function(){
-var LS = 'duo_rank_v1';
+function claveRank(){ return 'duo_rank_v1' + (INST === 'sise' ? '' : '_' + INST); }
 var F = {};   /* frases motivadoras retiradas (estilo formal) */
 var MED = ['','1.º','2.º','3.º'];
 var dia = Math.floor(Date.now() / 864e5);
@@ -2735,8 +2803,8 @@ function revisar(){
   for (i = 0; i < lista.length; i++) ahora[lista[i].clave] = {p: i + 1, n: lista[i].nombre};
   actual = ahora;
   var prev = null;
-  try { prev = JSON.parse(localStorage.getItem(LS) || 'null'); } catch(e){}
-  try { localStorage.setItem(LS, JSON.stringify(ahora)); } catch(e){}
+  try { prev = JSON.parse(localStorage.getItem(claveRank()) || 'null'); } catch(e){}
+  try { localStorage.setItem(claveRank(), JSON.stringify(ahora)); } catch(e){}
   if (!prev || !Object.keys(prev).length) return;   // primera visita: sin avisos
 
   var prevAt = {}, k;
@@ -3300,7 +3368,9 @@ window.SISE_FX = {lluvia: function(){}};
   }
 
   /* ================= HISTORIAL DE TEMPORADAS ================= */
-  var hist = [], histIni = false, histOv = null, histVista = null;
+  var hist = [], histTodos = [], histIni = false, histOv = null, histVista = null;
+  function filtrarHist(){ hist = histTodos.filter(function(h){ return (h.inst || 'sise') === INST; }); }
+  alCambiarInst.push(function(){ filtrarHist(); histVista = null; pintarHistAdmin(); pintarHistPanel(); });
   function resumenTemp(h){
     var por = {}, ord = [], tot = 0;
     (h.regs || []).forEach(function(r){
@@ -3397,7 +3467,8 @@ window.SISE_FX = {lluvia: function(){}};
     if (histIni || !FIREBASE_LISTO) return;
     histIni = true;
     db.collection('config').where('tipo', '==', 'historial').onSnapshot(function(snap){
-      hist = snap.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; }).sort(function(a, b){ return b.ts - a.ts; });
+      histTodos = snap.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; }).sort(function(a, b){ return b.ts - a.ts; });
+      filtrarHist();
       pintarHistAdmin(); pintarHistPanel();
     }, function(e){ console.warn('historial', e); });
   }
@@ -3423,7 +3494,7 @@ window.SISE_FX = {lluvia: function(){}};
     var copia = registros.map(function(r){ var x = {}; for (var k in r) if (k !== 'id') x[k] = r[k]; return x; });
     if (JSON.stringify(copia).length > 900000) return alert('Son demasiados registros para guardarlos en una sola copia. Avísame y lo dividimos.');
     var b = $('histArchivar'); b.disabled = true;
-    db.collection('config').doc('hist_' + Date.now()).set({tipo: 'historial', nombre: nombre, inicio: ini, fin: fin, maxFecha: fin, ts: Date.now(), nRegistros: copia.length, regs: copia})
+    db.collection('config').doc('hist_' + Date.now()).set({tipo: 'historial', inst: INST, nombre: nombre, inicio: ini, fin: fin, maxFecha: fin, ts: Date.now(), nRegistros: copia.length, regs: copia})
       .then(function(){
         b.disabled = false; $('histNombre').value = '';
         if (confirm('Temporada archivada en Historial.\n\n¿Quieres BORRAR ahora los ' + registros.length + ' registros actuales para empezar la siguiente temporada de cero?\n\n(La copia guardada no se borra.)')) borrarTodos();
