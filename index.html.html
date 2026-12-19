@@ -19,7 +19,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27%23FF0E49%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2747%27%20font-size%3D%2744%27%20font-weight%3D%27900%27%20font-family%3D%27Arial%2CHelvetica%2Csans-serif%27%20text-anchor%3D%27middle%27%20fill%3D%27%23fff%27%3E%24%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    SISE » Horas Extra — capa visual
@@ -491,240 +491,187 @@ tr:hover .tag{transform:translateY(-1px)}
 }
 </style>
 
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style id="duo-tema">
-/* ===== TEMA "DUO": colores vivos, botones 3D, animaciones ===== */
+/* ===== ESTILO FORMAL · modo claro (base) ===== */
 :root{
-  --rojo:#FF0E49; --rojo-os:#B4002F; --rojo-cl:#FF6B8E;
-  --teal:#1CB0F6; --azul:#1899D6; --morado:#CE82FF; --ambar:#FFC800;
-  --tinta:#3C3C3C; --papel:#fff; --crema:#fff; --papel-os:#F2F2F2;
-  --linea:#E5E5E5; --linea-cl:#F0F0F0; --gris:#8A8A8A; --gris-os:#666;
-  --s-rojo:0 5px 0 #B4002F;
+  --rojo:#A6192E; --rojo-os:#7F1022; --rojo-cl:#C8374F;
+  --tinta:#1F2430; --tinta-cl:#2B313D; --tinta-mas:#151922;
+  --teal:#2C6E6A; --azul:#2F5D8A; --morado:#5B4B8A; --ambar:#B7791F;
+  --papel:#F4F5F7; --crema:#FFFFFF; --papel-os:#EEF0F3;
+  --linea:#D9DDE3; --linea-cl:#E8EBEF; --gris:#6B7280; --gris-os:#4B5260;
+  --s1:0 1px 2px rgba(16,24,40,.05); --s2:0 1px 2px rgba(16,24,40,.05); --s3:0 12px 32px rgba(16,24,40,.16); --s-rojo:none;
+  --cab:#1F2430;
 }
-html body,html body *{font-family:'Nunito','Segoe UI',system-ui,sans-serif!important;letter-spacing:0;font-variant-numeric:tabular-nums}
-body{background:#fff;background-image:radial-gradient(circle,rgba(255,14,73,.07) 2px,transparent 2.5px);background-size:34px 34px;font-size:17px;font-weight:700}
-h1,h2,h3{font-weight:900}
+html body,html body *{font-family:'Inter','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif!important;letter-spacing:0!important;font-variant-numeric:tabular-nums}
+html body *,html body *::before,html body *::after{animation:none!important}
+html body *:not(b):not(strong):not(h1):not(h2):not(h3):not(h4):not(th):not(.btn):not(summary){font-weight:400}
+body{background:var(--papel)!important;background-image:none!important;color:var(--tinta);font-size:15px;line-height:1.5}
+h1,h2,h3,h4{font-weight:600!important}
+b,strong{font-weight:600!important}
 .boleto{clip-path:none!important}
-@keyframes duo-pop{0%{opacity:0;transform:scale(.85) translateY(14px)}70%{transform:scale(1.03)}100%{opacity:1;transform:none}}
-@keyframes duo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes duo-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
-@keyframes duo-drop{0%{opacity:0;transform:translateY(-130%) scale(.9)}60%{opacity:1;transform:translateY(8px) scale(1.03)}100%{transform:none}}
-@keyframes duo-salir{to{opacity:0;transform:translateY(-60%) scale(.9)}}
-@keyframes duo-fall{to{transform:translateY(108vh) rotate(720deg)}}
-@keyframes duo-glow{0%,100%{box-shadow:0 6px 0 #E5A800,0 0 0 0 rgba(255,200,0,.5)}50%{box-shadow:0 6px 0 #E5A800,0 0 0 12px rgba(255,200,0,0)}}
-@keyframes duo-fade{0%{opacity:0;transform:translateY(6px)}15%,85%{opacity:1;transform:none}100%{opacity:0}}
+.rev{opacity:1!important;transform:none!important}
 
-/* header */
-header{background:linear-gradient(180deg,#FF2A5E,#B4002F)!important;border-radius:0 0 32px 32px;padding-bottom:22px!important;box-shadow:0 6px 0 #B4002F}
+/* encabezado */
+header{background:var(--cab)!important;color:#fff;padding-bottom:0!important;border-radius:0!important;box-shadow:none!important;border-bottom:3px solid var(--rojo)}
 header::after{display:none!important}
-.marca{font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.18);font-size:2.6rem}
-.chev{color:#1C1918;opacity:1;animation:duo-wiggle 2.4s ease-in-out infinite}
-.sello{transform:none!important;animation:duo-pop .6s both!important;background:#fff;color:#B4002F;border:0;border-radius:999px;padding:10px 22px;box-shadow:0 5px 0 #FFB3C6}
-.sello::before{display:none}
-.sello b{font-size:1.1rem;letter-spacing:.02em}
+.head-in{padding:14px 22px 18px!important;align-items:center!important}
+.marca{font-size:1.6rem!important;font-weight:700!important;text-shadow:none!important;color:#fff}
+.chev{color:var(--rojo-cl)!important;font-size:1.2rem!important;opacity:1!important;font-weight:700!important}
+.desc{font-size:.7rem!important;letter-spacing:.06em!important;opacity:.7}
+.sello{transform:none!important;background:transparent!important;border:0!important;border-left:1px solid rgba(255,255,255,.25)!important;border-radius:0!important;padding:2px 0 2px 16px!important;box-shadow:none!important;text-align:left!important;color:#fff!important}
+.sello::before{display:none!important}
+.sello b{font-size:1rem!important;text-transform:none!important;color:#fff!important}
+.sello span{font-size:.74rem!important;text-transform:none!important;opacity:.7;color:#fff!important}
 
 /* tarjetas */
-.card{border:2px solid #E5E5E5!important;border-bottom-width:6px!important;border-radius:24px;box-shadow:none!important;background:#fff;animation:duo-pop .55s both}
-.card:hover{transform:translateY(-3px)}
-.card>h3{border-bottom:2px dashed #E5E5E5;font-size:1.4rem}
-.card>h3::before{content:'⚡';border:0;width:auto;height:auto;font-size:1.5rem;color:inherit;background:none!important;transform:none}
-.card:hover>h3::before{transform:rotate(-14deg) scale(1.25);background:none;color:inherit}
+.card{background:var(--crema)!important;border:1px solid var(--linea)!important;border-radius:8px!important;box-shadow:var(--s1)!important;padding:22px 24px!important;transform:none!important;filter:none!important}
+.card>h3{font-size:1.05rem!important;border-bottom:1px solid var(--linea)!important;padding-bottom:12px;margin-bottom:18px;color:var(--tinta)!important}
+.card>h3::before{content:''!important;width:3px!important;height:18px!important;border:0!important;border-radius:2px!important;background:var(--rojo)!important;transform:none!important}
 
 /* formulario */
-label{background:none!important;color:#777!important;padding:0;font-size:.78rem;font-weight:800;letter-spacing:.06em!important}
-.campo:focus-within label{color:#1CB0F6!important}
-input,select{border:2px solid #E5E5E5;border-radius:14px;background:#F7F7F7;font-weight:700;padding:12px 14px}
-input:hover:not([readonly]),select:hover{border-color:#CFCFCF}
-input:focus,select:focus{border-color:#1CB0F6;background:#fff;box-shadow:0 0 0 4px rgba(28,176,246,.15)}
-input[readonly]{background:#EFEFEF;color:#777}
-.check{display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:10px;padding:11px 14px;border:2px solid #E5E5E5;border-radius:16px;box-shadow:0 3px 0 #E5E5E5;transition:transform .15s,background .2s}
-.check:hover{transform:translateY(-2px)}
-.check:has(input:checked){background:#DDF4FF;border-color:#84D8FF;box-shadow:0 3px 0 #84D8FF}
-.check input{width:auto;accent-color:#1CB0F6}
-
-/* botones 3D */
-.btn{background:#FF0E49!important;color:#fff!important;border:0!important;border-radius:16px!important;box-shadow:0 5px 0 #B4002F!important;font-weight:900!important;text-transform:uppercase;letter-spacing:.06em!important;transition:transform .1s,box-shadow .1s,filter .2s!important}
-.btn::after{display:none!important}
-.btn:hover{filter:brightness(1.07);transform:translateY(-1px)!important}
-.btn:active{transform:translateY(4px)!important;box-shadow:0 1px 0 #B4002F!important}
-.btn.gris,.btn.mini{background:#fff!important;color:#777!important;border:2px solid #E5E5E5!important;box-shadow:0 4px 0 #E5E5E5!important}
-.btn.gris:active,.btn.mini:active{box-shadow:0 0 0 #E5E5E5!important}
-.btn.x{background:#fff!important;color:#FF4B4B!important;border:2px solid #E5E5E5!important;box-shadow:0 4px 0 #E5E5E5!important}
-.btn.mini{padding:6px 12px;font-size:.75rem}
-#guardar{font-size:1.05rem;padding:15px}
-
-/* reloj, avisos, sesión */
-.aviso{border-radius:16px;border:2px solid #FFC800;background:#FFF4CC;color:#7A5B00}
-.aviso.i{border-color:#84D8FF;background:#DDF4FF;color:#0B5F8A}
-.sesion-box{border-radius:16px;border:2px solid #E5E5E5;background:#F7F7F7}
-.sesion-box.on{background:#FFE0E8;border-color:#FF6B8E}
-.panel-admin{border-radius:20px;border:2px dashed #CE82FF}
-
-/* resultado del día */
-.rs-item{border-radius:18px;border:2px solid #E5E5E5;box-shadow:0 4px 0 #E5E5E5;background:#fff}
-.rs-item.destacado{background:#FF0E49!important;border-color:#B4002F;box-shadow:0 4px 0 #B4002F;color:#fff}
-.rs-item.destacado .rs-num,.rs-item.destacado .rs-label{color:#fff!important}
-.res>div.tot{background:#FFE0E8;border-radius:14px;color:#B4002F}
-
-/* KPIs */
-.kpi{border:2px solid #E5E5E5!important;border-bottom-width:6px!important;border-radius:20px!important;background:#fff!important;box-shadow:none!important;clip-path:none!important;transition:transform .2s}
-.kpi:hover{transform:translateY(-4px) rotate(-.6deg)}
-.kpi.alerta{background:#FFF4CC!important;border-color:#FFC800!important}
-.kpi .val{font-weight:900}
-
-/* PODIO */
-.pod{border-radius:24px!important;clip-path:none!important;border:2px solid #E5E5E5!important;border-bottom-width:7px!important;background:#fff!important;box-shadow:none!important;position:relative}
-.pod .cinta{display:none!important}
-.pod.o1{background:#FFF4CC!important;border-color:#FFC800!important;animation:duo-glow 2.4s infinite,duo-pop .6s both!important}
-.pod.o2{background:#F4F6F8!important;border-color:#CFD6DC!important}
-.pod.o3{background:#FFEBD2!important;border-color:#FF9600!important}
-.pod.o1::before{content:'👑';position:absolute;top:-24px;left:50%;margin-left:-16px;font-size:2rem;animation:duo-float 1.8s ease-in-out infinite}
-.pod .medalla{border-radius:50%;box-shadow:0 4px 0 rgba(0,0,0,.15);animation:duo-float 2.6s ease-in-out infinite}
-.pod.o1 .medalla{background:#FFC800!important;color:#7A5B00!important}
-.pod.o2 .medalla{background:#CFD6DC!important;color:#4A5560!important}
-.pod.o3 .medalla{background:#FF9600!important;color:#fff!important}
-.pod .frase{margin-top:10px;padding:8px 11px;border-radius:14px;background:#fff;border:2px solid #E5E5E5;font-size:.84rem;font-weight:800;line-height:1.2;color:#555;animation:duo-pop .6s .35s both}
-
-/* tablas */
-th{font-size:.72rem;font-weight:900;letter-spacing:.08em;color:#9A9A9A;background:none!important;border-bottom:2px solid #E5E5E5}
-td{border-bottom:2px solid #F0F0F0}
-tbody tr{transition:transform .15s,background .2s}
-tbody tr:hover td{background:#FFF1F4!important}
-tbody tr.lider td{background:#FFF4CC!important}
-.pos{border-radius:50%;background:#EDEDED!important;color:#777!important;font-weight:900}
-.pos.p1{background:#FFC800!important;color:#7A5B00!important;animation:duo-wiggle 2.4s infinite}
-.pos.p2{background:#CFD6DC!important;color:#4A5560!important}
-.pos.p3{background:#FF9600!important;color:#fff!important}
-.barra{height:14px!important;border-radius:99px!important;background:#E5E5E5!important;overflow:hidden}
-.barra i{border-radius:99px!important;background:#FF0E49!important;box-shadow:inset 0 4px 0 rgba(255,255,255,.3)}
-.tag{border-radius:99px!important;font-weight:900}
-.tag.am{background:#FFF4CC!important;color:#9A6B00!important}
-.tag.pm{background:#DDF4FF!important;color:#0B5F8A!important}
-.tag.front{background:#DFF7EC!important;color:#0E7A4E!important}
-.tag.otro{background:#EFE6FF!important;color:#5B2DB8!important}
-.rojo{color:#B4002F!important}
-
-/* login */
-.login-overlay{backdrop-filter:blur(4px);background:rgba(40,60,30,.45)}
-.login-card{border-radius:26px!important;border:2px solid #E5E5E5!important;border-bottom-width:7px!important;animation:duo-pop .45s both}
-.pie{color:#9A9A9A;font-weight:800}
-
-/* BANNER MOTIVADOR */
-.duo-banner{display:flex;align-items:center;gap:14px;margin:0 0 22px;padding:14px 18px;border-radius:22px;background:#fff;border:2px solid #E5E5E5;border-bottom-width:6px;animation:duo-pop .6s both}
-.duo-banner .mascota{font-size:2.6rem;animation:duo-float 1.6s ease-in-out infinite}
-.duo-banner .burbuja{flex:1;font-size:1.12rem;font-weight:900;color:#3C3C3C;min-height:1.4em;animation:duo-fade 7s infinite}
-.duo-chip{padding:7px 14px;border-radius:99px;background:#FFC800;color:#7A5B00;font-weight:900;box-shadow:0 4px 0 #E5A800;white-space:nowrap}
-
-/* TOASTS DE POSICIÓN */
-.duo-toasts{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9999;width:min(94vw,460px);display:flex;flex-direction:column;gap:10px;pointer-events:none}
-.duo-toast{display:flex;align-items:center;gap:14px;padding:13px 18px;border-radius:22px;background:#fff;border:2px solid #E5E5E5;border-bottom-width:6px;box-shadow:0 12px 30px rgba(0,0,0,.18);animation:duo-drop .6s cubic-bezier(.34,1.5,.62,1) both}
-.duo-toast.sale{animation:duo-salir .4s forwards}
-.duo-toast .duo-em{font-size:2rem;animation:duo-wiggle 1s ease-in-out 3}
-.duo-toast b{display:block;font-size:1.1rem;font-weight:900;line-height:1.15}
-.duo-toast small{display:block;font-size:.92rem;font-weight:700;opacity:.9;margin-top:2px;line-height:1.2}
-.duo-toast.grande{padding:18px 22px;border-color:#B4002F;border-bottom-width:7px}
-.duo-toast.grande .duo-em{font-size:3rem}
-.duo-toast.grande b{font-size:1.3rem}
-.duo-toast.sube.grande{background:#FF0E49;color:#fff}
-.duo-toast.baja.grande{background:#1CB0F6;color:#fff;border-color:#1899D6}
-.duo-toast.podio{border-color:#FFC800;background:#FFF4CC}
-.duo-conf{position:fixed;top:-16px;width:10px;height:15px;border-radius:3px;z-index:9998;pointer-events:none;animation:duo-fall linear forwards}
-</style>
-<style id="duo-oscuro">
-/* ===== MODO NEGRO · colores SISE (rojo #FF0E49 + tinta) ===== */
-:root{
-  color-scheme:dark;
-  --rojo:#FF0E49; --rojo-os:#B4002F; --rojo-cl:#FF6B8E;
-  --tinta:#F5F0EA; --papel:#141110; --crema:#1F1B19; --papel-os:#2A2522;
-  --linea:#3A3430; --linea-cl:#2E2825; --gris:#A39A90; --gris-os:#C9C0B5;
-  --s-rojo:0 5px 0 #B4002F;
-}
-body{background-color:#141110!important;background-image:radial-gradient(circle,rgba(255,14,73,.09) 2px,transparent 2.5px)!important;color:#F5F0EA}
-::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#3A3430;border-radius:9px}::-webkit-scrollbar-track{background:#141110}
-option{background:#1F1B19;color:#F5F0EA}
-
-/* header = logo SISE: rojo + chevron oscuro */
-header{background:linear-gradient(180deg,#FF2A5E,#E00A3E)!important;box-shadow:0 6px 0 #B4002F!important}
-.marca{color:#fff}
-.chev{color:#1C1918!important;font-size:2.2rem!important;font-weight:900;text-shadow:none;transform-origin:center}
-.sello{background:#1C1918!important;color:#fff!important;box-shadow:0 5px 0 #0A0807!important}
-.sello b,.sello span{color:#fff}
-
-/* superficies */
-.card{background:#1F1B19!important;border-color:#3A3430!important}
-.card>h3,h1,h2,h3{color:#fff}
-label{color:#A39A90!important}.campo:focus-within label{color:#FF6B8E!important}
-input,select{background:#141110!important;color:#F5F0EA!important;border-color:#3A3430!important}
-input:hover:not([readonly]),select:hover{border-color:#5A514B!important}
-input:focus,select:focus{border-color:#FF0E49!important;background:#1F1B19!important;box-shadow:0 0 0 4px rgba(255,14,73,.22)!important}
-input[readonly]{background:#26211F!important;color:#A39A90!important}
-input::placeholder{color:#6F665D}
-.check{border-color:#3A3430;box-shadow:0 3px 0 #3A3430;color:#F5F0EA}
-.check:hover{background:#26211F}
-.check:has(input:checked){background:rgba(255,14,73,.14);border-color:#FF0E49;box-shadow:0 3px 0 #B4002F}
-.check input{accent-color:#FF0E49}
+label{background:none!important;padding:0!important;color:var(--gris-os)!important;font-size:.8rem!important;font-weight:500!important;text-transform:none!important;border-radius:0!important}
+.campo:focus-within label{color:var(--tinta)!important;background:none!important}
+.campo{transform:none!important}
+input,select,textarea{border:1px solid var(--linea)!important;border-radius:6px!important;background:var(--crema)!important;color:var(--tinta)!important;font-size:.95rem!important;padding:9px 11px;box-shadow:none!important}
+input:hover:not([readonly]),select:hover{border-color:#B8BEC8!important}
+input:focus,select:focus,textarea:focus{outline:0!important;border-color:var(--azul)!important;box-shadow:0 0 0 3px rgba(47,93,138,.15)!important}
+input[readonly]{background:var(--papel-os)!important;color:var(--gris-os)!important;border-style:solid!important}
+input::placeholder,textarea::placeholder{color:#9AA1AD}
+label.check{display:flex;align-items:center;gap:10px;padding:9px 12px!important;margin:0 0 8px!important;border:1px solid var(--linea)!important;border-radius:6px!important;box-shadow:none!important;background:var(--crema)!important;transform:none!important;color:var(--tinta)!important;font-size:.92rem!important}
+label.check:hover{background:var(--papel-os)!important}
+label.check:has(input:checked){background:var(--papel-os)!important;border-color:#9AA1AD!important}
+.check input{accent-color:var(--rojo)!important;transform:none!important;width:16px!important;height:16px!important}
+.check span{font-size:.92rem!important;text-transform:none!important;color:var(--tinta)!important}
 
 /* botones */
-.btn{background:#FF0E49!important;box-shadow:0 5px 0 #B4002F!important;color:#fff!important}
-.btn:active{box-shadow:0 1px 0 #B4002F!important}
-.btn.gris,.btn.mini,.btn.x{background:transparent!important;color:#DCD3C8!important;border:2px solid #3A3430!important;box-shadow:0 4px 0 #3A3430!important}
-.btn.x{color:#FF6B8E!important}
-.btn.gris:hover,.btn.mini:hover,.btn.x:hover{background:#2A2522!important;color:#fff!important}
-.btn.gris:active,.btn.mini:active,.btn.x:active{box-shadow:0 0 0 #3A3430!important}
+.btn{background:var(--rojo)!important;color:#fff!important;border:1px solid var(--rojo)!important;border-radius:6px!important;box-shadow:none!important;font-weight:600!important;font-size:.88rem!important;text-transform:none!important;transform:none!important;filter:none!important;padding:10px 18px}
+.btn::after{display:none!important}
+.btn:hover{background:var(--rojo-os)!important;border-color:var(--rojo-os)!important}
+.btn.gris,.btn.mini,.btn.x{background:var(--crema)!important;color:var(--tinta)!important;border:1px solid var(--linea)!important}
+.btn.gris:hover,.btn.mini:hover,.btn.x:hover{background:var(--papel-os)!important;color:var(--tinta)!important;border-color:#9AA1AD!important}
+.btn.x{color:var(--rojo)!important}
+.btn.mini{padding:4px 10px!important;font-size:.78rem!important}
+#guardar{font-size:.95rem!important;padding:12px!important}
 
-/* bloques */
-.sesion-box,.panel-admin-bloque{background:#26211F!important;color:#F5F0EA!important;border-color:#3A3430!important}
-.sesion-box.on{background:rgba(255,14,73,.14)!important;border-color:#FF0E49!important}
-.panel-admin{background:#1A1614;border-color:#CE82FF}
-.aviso{background:rgba(255,200,0,.10)!important;border-color:#FFC800!important;color:#FFE08A!important}
-.aviso.i{background:rgba(28,176,246,.12)!important;border-color:#1CB0F6!important;color:#9BDCFB!important}
-.aviso b{color:#fff}
-.rs-item{background:#26211F!important;border-color:#3A3430!important;box-shadow:0 4px 0 #3A3430!important;color:#F5F0EA}
-.rs-item.destacado{background:#FF0E49!important;border-color:#B4002F!important;box-shadow:0 4px 0 #B4002F!important}
-.res>div.tot{background:rgba(255,14,73,.15)!important;color:#FF7B9A!important}
-.login-overlay{background:rgba(0,0,0,.7)!important}
-.login-card{background:#1F1B19!important;border-color:#3A3430!important}
-.pie{background:#0B0908!important;color:#A39A90!important}
+/* avisos y bloques */
+.aviso{border:1px solid var(--linea)!important;border-left:3px solid var(--ambar)!important;border-radius:6px!important;background:#FBF7EE!important;color:#5A4520!important;font-size:.88rem}
+.aviso.i{border-left-color:var(--azul)!important;background:#EFF4F9!important;color:#24425F!important}
+.aviso b{color:inherit!important}
+.sesion-box{border:1px solid var(--linea)!important;border-radius:6px!important;background:var(--papel-os)!important}
+.sesion-box.on{border-color:var(--teal)!important;background:#EEF6F5!important}
+.panel-admin{border:1px solid var(--linea)!important;border-radius:8px!important;background:var(--papel-os)!important}
+.panel-admin-tit{font-weight:600!important}
+.panel-admin-bloque{border:1px solid var(--linea)!important;border-left:3px solid var(--rojo)!important;border-radius:6px!important;background:var(--crema)!important}
 
-/* KPIs */
-.kpi{background:#1F1B19!important;border-color:#3A3430!important;color:#F5F0EA}
-.kpi .et{color:#A39A90!important;background:#141110!important}
-.kpi.alerta{background:rgba(255,200,0,.10)!important;border-color:#FFC800!important}
-.kpi.alerta .nota,.kpi.alerta .nota b{color:#FFE08A!important}
+/* resultado del día */
+.rs-item{background:var(--papel-os)!important;border:1px solid var(--linea)!important;border-radius:6px!important;box-shadow:none!important;color:var(--tinta)!important}
+.rs-item.destacado{background:var(--crema)!important;border-color:var(--linea)!important;border-top:3px solid var(--rojo)!important}
+.rs-num{font-weight:600!important;font-size:1.45rem!important;color:var(--tinta)!important}
+.rs-item.destacado .rs-num{color:var(--rojo)!important}
+.rs-label,.rs-item.destacado .rs-label{color:var(--gris-os)!important}
+.res>div{border-bottom:1px solid var(--linea-cl)!important}
+.res>div span:last-child{font-weight:500!important}
+.res>div.tot{background:none!important;border-radius:0!important;border-top:1px solid var(--tinta)!important;color:var(--tinta)!important}
+.res>div.tot span{font-weight:600!important}
+.res>div.tot span:last-child{color:var(--rojo)!important;font-size:1.3rem!important}
+.detalle-titulo{border-top:1px solid var(--linea)!important;font-size:.72rem!important;font-weight:600!important}
 
-/* PODIO */
-.pod{background:#1F1B19!important;border-color:#3A3430!important;color:#F5F0EA}
-.pod.o1{background:rgba(255,200,0,.12)!important;border-color:#FFC800!important}
-.pod.o2{background:rgba(207,214,220,.09)!important;border-color:#8B969F!important}
-.pod.o3{background:rgba(255,150,0,.12)!important;border-color:#FF9600!important}
-.pod .quien{color:#fff}.pod .sub{color:#A39A90}
-.pod .horas,.pod.o2 .horas,.pod.o3 .horas{color:#FF6B8E}
-.pod .frase{background:#26211F;border-color:#3A3430;color:#DCD3C8}
+/* indicadores */
+.kpi{background:var(--crema)!important;color:var(--tinta)!important;border:1px solid var(--linea)!important;border-radius:8px!important;box-shadow:none!important;filter:none!important;background-image:none!important;transform:none!important;padding:16px 18px!important}
+.kpi .et{position:static!important;display:block;background:none!important;padding:0!important;color:var(--gris)!important;font-size:.74rem!important;font-weight:500!important}
+.kpi .val,.kpi.teal .val,.kpi.azul .val,.kpi.morado .val,.kpi.nombre .val{color:var(--tinta)!important;font-weight:600!important}
+.kpi .val{font-size:1.7rem!important}
+.kpi .nota{color:var(--gris)!important}
+.kpi.alerta{background:#FBF7EE!important;border-color:#E8D7B0!important}
+.kpi.alerta::before{display:none!important}
+.kpi.alerta .nota,.kpi.alerta .nota b{color:#5A4520!important}
+
+/* podio */
+.pod{background:var(--crema)!important;border:1px solid var(--linea)!important;border-top:3px solid var(--linea)!important;border-radius:8px!important;box-shadow:none!important;filter:none!important;transform:none!important;color:var(--tinta)!important}
+.pod.o1{border-top-color:#B08D2A!important}.pod.o2{border-top-color:#8A9099!important}.pod.o3{border-top-color:#9C6B3F!important}
+.pod::before{display:none!important}
+.pod .medalla,.pod.o1 .medalla,.pod.o2 .medalla,.pod.o3 .medalla{box-shadow:none!important;width:34px!important;height:34px!important;font-size:.95rem!important;background:var(--papel-os)!important;color:var(--tinta)!important;border:1px solid var(--linea);font-weight:600!important}
+.pod .frase{display:none!important}
+.pod .quien{font-weight:600!important}
+.pod .horas,.pod.o2 .horas,.pod.o3 .horas{color:var(--tinta)!important;font-weight:600!important}
 
 /* tablas */
-th{color:#A39A90;border-bottom-color:#3A3430}
-td{border-bottom-color:#2E2825}
-tbody tr:hover td{background:rgba(255,14,73,.09)!important}
-tbody tr.lider td{background:rgba(255,200,0,.10)!important}
-tbody tr.total td{background:#26211F!important}
-.pos{background:#3A3430!important;color:#DCD3C8!important}
-.pos.p1{background:#FFC800!important;color:#5C4300!important}.pos.p2{background:#CFD6DC!important;color:#3B454E!important}.pos.p3{background:#FF9600!important;color:#fff!important}
-.rojo,.money.rojo,.num.rojo{color:#FF5C82!important}
-.barra{background:#3A3430!important}
-.barra i{background:#FF0E49!important;box-shadow:inset 0 4px 0 rgba(255,255,255,.28)!important}
-.tag.am{background:rgba(255,200,0,.18)!important;color:#FFD04A!important}
-.tag.pm{background:rgba(28,176,246,.18)!important;color:#7FD0FB!important}
-.tag.front{background:rgba(46,204,140,.18)!important;color:#7FE3B8!important}
-.tag.otro{background:rgba(160,120,255,.2)!important;color:#C9B2FF!important}
-.vacio{color:#A39A90}
+th{background:var(--papel-os)!important;color:var(--gris-os)!important;font-size:.72rem!important;font-weight:600!important;text-transform:uppercase;border-bottom:1px solid var(--linea)!important}
+th:nth-child(2),td:nth-child(2){border-right:0!important}
+td{border-bottom:1px solid var(--linea-cl)!important}
+tbody tr:hover td{background:var(--papel-os)!important}
+tbody tr.lider td,tbody tr.lider:hover td{background:transparent!important}
+tbody tr.total td{background:var(--papel-os)!important}
+tbody tr.total td *{font-weight:600}
+.pos{background:var(--papel-os)!important;color:var(--gris-os)!important;font-weight:600!important;box-shadow:none!important;transform:none!important;border-radius:4px!important}
+.pos.p1,.pos.p2,.pos.p3{background:var(--tinta)!important;color:var(--crema)!important}
+.barra{height:6px!important;border-radius:3px!important;background:var(--linea)!important}
+.barra i{background:var(--rojo)!important;border-radius:3px!important;box-shadow:none!important}
+.barra i::after{display:none!important}
+.tag{border-radius:4px!important;clip-path:none!important;font-weight:500!important;text-transform:none!important;font-size:.74rem!important;padding:2px 8px!important;transform:none!important}
+.tag.am{background:#F3EAD3!important;color:#6B4E12!important}
+.tag.pm{background:#E1EAF3!important;color:#24425F!important}
+.tag.front{background:#DFEDEA!important;color:#22544F!important}
+.tag.otro,.tag.dsc{background:#E7E4F1!important;color:#45396E!important}
+.tag.t25{background:#DFEDEA!important;color:#22544F!important}
+.tag.t35{background:#E1EAF3!important;color:#24425F!important}
+.rojo{color:var(--rojo)!important}
+.vacio .ic{display:none!important}
+.vacio{color:var(--gris)!important}
 
-/* banner y avisos animados */
-.duo-banner{background:#1F1B19;border-color:#3A3430}
-.duo-banner .burbuja{color:#F5F0EA}
-.duo-toast{background:#26211F;border-color:#3A3430;color:#F5F0EA;box-shadow:0 14px 34px rgba(0,0,0,.6)}
-.duo-toast.sube.grande{background:#FF0E49;border-color:#B4002F;color:#fff}
-.duo-toast.baja.grande{background:#1CB0F6;border-color:#1899D6;color:#fff}
-.duo-toast.podio{background:#3A3115;border-color:#FFC800;color:#FFE9A0}
+/* acceso y pie */
+.login-overlay{background:rgba(17,20,26,.55)!important;backdrop-filter:none!important}
+.login-card{border:1px solid var(--linea)!important;border-radius:8px!important;border-left:3px solid var(--rojo)!important;box-shadow:var(--s3)!important;background:var(--crema)!important}
+.pie{background:var(--cab)!important;color:#AEB4BF!important}
+.pie::before,.pie .ch{display:none!important}
+.pie b{color:#fff!important}
+
+/* avisos emergentes */
+.duo-banner,.duo-conf,.fondo-vida,.moneda,.chispa,.moneda-lluvia,.moneda-pop{display:none!important}
+.duo-toasts{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:9999;width:min(94vw,440px);display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.duo-toast b,.duo-toast small{display:block}
+.duo-toast{display:block!important;background:var(--crema)!important;color:var(--tinta)!important;border:1px solid var(--linea)!important;border-left:3px solid var(--azul)!important;border-radius:8px!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important;padding:12px 16px!important;transition:opacity .3s}
+.duo-toast.sube{border-left-color:var(--teal)!important}
+.duo-toast.baja{border-left-color:var(--ambar)!important}
+.duo-toast.sale{opacity:0}
+.duo-toast .duo-em{display:none!important}
+.duo-toast b{font-size:.95rem!important}
+.duo-toast small{font-size:.85rem!important;color:var(--gris-os)!important}
+
+/* panel «No es mi horario» */
+.otro-panel{border:1px solid var(--linea)!important;border-left:3px solid var(--morado)!important;border-radius:8px!important;background:var(--papel-os)}
+.otro-resumen,.otro-top b{font-weight:600!important}
+.otro-fila.cab span{font-weight:600!important}
+.res>div.aviso,.res .aviso{padding:10px 12px!important}
+</style>
+<style id="duo-oscuro">
+/* ===== ESTILO FORMAL · modo oscuro (se desactiva en modo claro) ===== */
+:root{
+  color-scheme:dark;
+  --rojo:#C9405A; --rojo-os:#A3304A; --rojo-cl:#E07A8D;
+  --tinta:#E6E8EC; --tinta-cl:#C9CDD4; --tinta-mas:#0E1013;
+  --teal:#5FB3AD; --azul:#7FA7D1; --morado:#A397D6; --ambar:#D9A957;
+  --papel:#121417; --crema:#1A1D22; --papel-os:#22262C;
+  --linea:#30353D; --linea-cl:#272B32; --gris:#9AA1AD; --gris-os:#BAC0CA;
+  --cab:#0E1013;
+}
+body{background:var(--papel)!important;color:var(--tinta)}
+option{background:#1A1D22;color:#E6E8EC}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#30353D;border-radius:5px}::-webkit-scrollbar-track{background:#121417}
+input:hover:not([readonly]),select:hover{border-color:#4A515C!important}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(127,167,209,.2)!important}
+.aviso{background:rgba(217,169,87,.08)!important;color:#E7D2AA!important}
+.aviso.i{background:rgba(127,167,209,.08)!important;color:#C7D7EA!important}
+.sesion-box.on{background:rgba(95,179,173,.10)!important}
+.kpi.alerta{background:rgba(217,169,87,.08)!important;border-color:var(--linea)!important}
+.kpi.alerta .nota,.kpi.alerta .nota b{color:#E7D2AA!important}
+.tag.am{background:rgba(217,169,87,.16)!important;color:#E9C98A!important}
+.tag.pm,.tag.t35{background:rgba(127,167,209,.16)!important;color:#B5CDE6!important}
+.tag.front,.tag.t25{background:rgba(95,179,173,.16)!important;color:#A6D8D3!important}
+.tag.otro,.tag.dsc{background:rgba(163,151,214,.18)!important;color:#CFC7EE!important}
+.pod.o1{border-top-color:#C9A54A!important}.pod.o2{border-top-color:#9AA1AD!important}.pod.o3{border-top-color:#B88358!important}
+.duo-toast{box-shadow:0 10px 30px rgba(0,0,0,.5)!important}
+.login-overlay{background:rgba(0,0,0,.65)!important}
 </style>
 <script>try{if(localStorage.getItem('sise_tema')==='claro')document.getElementById('duo-oscuro').disabled=true}catch(e){}</script>
 <style id="duo-extra">
@@ -809,66 +756,7 @@ header{display:flex;flex-direction:column}
 @media(max-width:560px){.hdr-acciones{padding:10px 12px 0;gap:6px}#btnTema,#btnNoticias{padding:7px 11px;font-size:.7rem}.tb-icono{width:60px;height:60px;font-size:2rem}.tb-chip{width:100%}}
 </style>
 <style id="duo-vida">
-/* ===== FONDO CON VIDA: brillos de color, monedas y chispas ===== */
-.fondo-vida{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-header{z-index:2}
-.wrap,.pie{position:relative;z-index:1}
-.glow{position:absolute;display:block;border-radius:50%;will-change:transform}
-.glow.g1{width:70vmax;height:70vmax;left:-24vmax;top:-18vmax;background:radial-gradient(circle,rgba(255,14,73,.30),transparent 62%);animation:glow-a 24s ease-in-out infinite}
-.glow.g2{width:64vmax;height:64vmax;right:-22vmax;bottom:-20vmax;background:radial-gradient(circle,rgba(142,45,226,.28),transparent 62%);animation:glow-b 28s ease-in-out infinite}
-.glow.g3{width:50vmax;height:50vmax;left:30vw;bottom:-26vmax;background:radial-gradient(circle,rgba(28,176,246,.18),transparent 62%);animation:glow-a 32s ease-in-out -8s infinite}
-html[data-tema="claro"] .glow{opacity:.5}
-@keyframes glow-a{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(8vmax,6vmax,0) scale(1.15)}}
-@keyframes glow-b{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-9vmax,-5vmax,0) scale(1.12)}}
-
-/* monedas que suben flotando */
-.moneda{position:absolute;bottom:-70px;left:var(--x);width:var(--s);height:var(--s);opacity:0;animation:moneda-sube var(--d) linear var(--r) infinite}
-.moneda i,.moneda-lluvia i{display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;border-radius:50%;font-style:normal;font-weight:900;font-size:calc(var(--s) * .4);color:#9A6B00;
-  background:radial-gradient(circle at 32% 28%,#FFF3B0 0,#FFD84D 38%,#FFC800 62%,#E5A800 100%);border:3px solid #D99A00;
-  box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 3px 0 #B88400;animation:moneda-gira var(--g) linear infinite}
-@keyframes moneda-sube{0%{transform:translate3d(0,0,0);opacity:0}8%{opacity:var(--o)}90%{opacity:var(--o)}100%{transform:translate3d(var(--dx),-118vh,0);opacity:0}}
-@keyframes moneda-gira{to{transform:rotateY(360deg)}}
-
-/* chispas que titilan */
-.chispa{position:absolute;left:var(--x);top:var(--y);font-size:var(--s);color:#FFD84D;opacity:0;animation:chispa 3s ease-in-out var(--r) infinite;text-shadow:0 0 10px rgba(255,216,77,.8)}
-@keyframes chispa{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:.9;transform:scale(1) rotate(90deg)}}
-
-/* lluvia de monedas al guardar */
-.moneda-lluvia{position:fixed;top:-60px;z-index:9998;width:var(--s);height:var(--s);pointer-events:none;animation:moneda-cae var(--d) cubic-bezier(.3,.1,.6,1) var(--r) forwards}
-@keyframes moneda-cae{to{transform:translate3d(var(--dx),112vh,0)}}
-/* mini monedas que saltan al tocar un botón */
-.moneda-pop{position:fixed;z-index:9999;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;pointer-events:none;box-sizing:border-box;
-  background:radial-gradient(circle at 32% 28%,#FFF3B0,#FFC800 60%,#E5A800);border:2px solid #D99A00;animation:moneda-pop .75s ease-out forwards}
-@keyframes moneda-pop{0%{transform:translate(0,0) scale(.6);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(260deg);opacity:0}}
-
-/* ===== MÁS VIDA EN TODO ===== */
-@keyframes hdr-in{from{transform:translateY(-46px);opacity:0}to{transform:none;opacity:1}}
-@keyframes hdr-flujo{0%,100%{background-position:0 0}50%{background-position:0 100%}}
-@keyframes sello-brillo{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
-@keyframes rayo{0%,60%,100%{transform:scale(1) rotate(0)}68%{transform:scale(1.3) rotate(-12deg)}76%{transform:scale(1) rotate(8deg)}84%{transform:none}}
-@keyframes btn-latido{0%,100%{filter:drop-shadow(0 0 0 rgba(255,14,73,0))}50%{filter:drop-shadow(0 0 14px rgba(255,14,73,.7))}}
-@keyframes barra-brillo{to{transform:translateX(100%)}}
-@keyframes check-pop{50%{transform:scale(1.05)}}
-header{background-size:100% 240%!important;animation:hdr-in .7s cubic-bezier(.34,1.4,.6,1) both,hdr-flujo 9s ease-in-out infinite}
-.marca{display:inline-block;animation:duo-float 3.6s ease-in-out infinite}
-.marca:hover{animation:duo-wiggle .6s}
-.sello{animation:duo-pop .6s both,sello-brillo 3s ease-in-out 1s infinite!important}
-.card>h3::before{display:inline-block;animation:rayo 4.5s ease-in-out infinite}
-.card{transition:transform .25s,box-shadow .25s}
-.card:hover{box-shadow:0 14px 34px rgba(255,14,73,.16)!important}
-.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.24s}.card:nth-child(5){animation-delay:.32s}.card:nth-child(6){animation-delay:.4s}
-.kpi:nth-child(2){animation-delay:.07s}.kpi:nth-child(3){animation-delay:.14s}.kpi:nth-child(4){animation-delay:.21s}.kpi:nth-child(5){animation-delay:.28s}
-.kpi:hover .val{display:inline-block;animation:duo-wiggle .6s}
-#guardar{animation:btn-latido 2.8s ease-in-out infinite}
-.btn:hover{animation:duo-wiggle .5s}
-.pos{transition:transform .2s}
-tbody tr:hover .pos{transform:scale(1.18) rotate(-8deg)}
-.barra i{position:relative;overflow:hidden}
-.barra i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-100%);animation:barra-brillo 2.6s ease-in-out infinite}
-.check:has(input:checked){animation:check-pop .35s}
-.campo{transition:transform .2s}.campo:focus-within{transform:translateY(-2px)}
-.rs-item.destacado{animation:duo-pop .5s both,sello-brillo 3.2s ease-in-out 1s infinite}
-@media(prefers-reduced-motion:reduce){.fondo-vida,.moneda-lluvia,.moneda-pop{display:none!important}}
+/* (decoración animada retirada) */
 </style>
 <style id="duo-mas">
 /* ===== SONIDO, RACHAS, META E HISTORIAL ===== */
@@ -955,16 +843,16 @@ tbody tr:hover .pos{transform:scale(1.18) rotate(-8deg)}
   <div class="temporada-banner" id="temporadaBanner" style="display:none">
     <div class="tb-deco"><i></i><i></i><i></i></div>
     <div class="tb-fila">
-      <div class="tb-icono">🎓</div>
+      <div class="tb-icono"></div>
       <div class="tb-textos">
         <div class="tb-sup">TEMPORADA DE MATRÍCULA</div>
         <div class="tb-titulo" id="tbTitulo"></div>
-        <div class="tb-fechas"><span>📅 <b id="tbIni"></b></span><span class="tb-flecha">→</span><span>🏁 <b id="tbFin"></b></span></div>
+        <div class="tb-fechas"><span><b id="tbIni"></b></span><span class="tb-flecha">→</span><span><b id="tbFin"></b></span></div>
       </div>
       <div class="tb-chip" id="tbChip"></div>
     </div>
     <div class="tb-pista">
-      <div class="tb-barra"><i id="temporadaBarraFill"></i><span class="tb-marca" id="tbMarca">🚀</span></div>
+      <div class="tb-barra"><i id="temporadaBarraFill"></i><span class="tb-marca" id="tbMarca"></span></div>
       <div class="tb-etiquetas"><span>Inicio</span><span id="tbPct"></span><span>Fin</span></div>
     </div>
   </div>
@@ -974,7 +862,7 @@ tbody tr:hover .pos{transform:scale(1.18) rotate(-8deg)}
     <!-- ---------- FORMULARIO ---------- -->
     <div class="card anim boleto" style="animation-delay:.05s">
       <h3>Registrar un día</h3>
-      <div class="aviso i" id="editBanner" style="display:none;margin-bottom:14px">✏️ <b>Editando</b> tu registro del <b id="editFecha"></b>. Cambia lo que necesites y pulsa «Guardar cambios». <button type="button" class="btn mini" id="editCancelar" style="margin-left:6px">Cancelar edición</button></div>
+      <div class="aviso i" id="editBanner" style="display:none;margin-bottom:14px"><b>Editando</b> tu registro del <b id="editFecha"></b>. Cambia lo que necesites y pulsa «Guardar cambios». <button type="button" class="btn mini" id="editCancelar" style="margin-left:6px">Cancelar edición</button></div>
 
       <div class="fila">
         <div class="campo">
@@ -1071,15 +959,15 @@ tbody tr:hover .pos{transform:scale(1.18) rotate(-8deg)}
     <h3>Ranking general de asesores</h3>
 
     <div class="acciones">
-      <input type="text" id="filtroAsesor" placeholder="🔎 Buscar asesor (ej. Jhon Ruiz)…"
+      <input type="text" id="filtroAsesor" placeholder="Buscar asesor (ej. Jhon Ruiz)…"
              autocomplete="off" style="flex:1 1 260px;min-width:180px">
       <span style="flex:1"></span>
-      <button class="btn gris" id="btnAdmin" style="width:auto;padding:9px 17px;font-size:.75rem">🛠 Modo admin</button>
+      <button class="btn gris" id="btnAdmin" style="width:auto;padding:9px 17px;font-size:.75rem">Modo admin</button>
       <button class="btn x" id="limpiar">Limpiar todo</button>
     </div>
 
     <div class="panel-admin" id="panelAdmin" style="display:none">
-      <div class="panel-admin-tit">🛠 Panel de administración</div>
+      <div class="panel-admin-tit">Panel de administración</div>
 
       <div class="panel-admin-bloque">
         <b>Borrar todos los registros de un mes</b>
@@ -1112,34 +1000,34 @@ tbody tr:hover .pos{transform:scale(1.18) rotate(-8deg)}
       </div>
 
       <div class="panel-admin-bloque" id="bloqueHistorial">
-        <b>📚 Historial de temporadas</b>
+        <b>Historial de temporadas</b>
         <p>Guarda una copia de la temporada actual (todos los registros de todos los asesores) para poder consultarla cuando quieras, por ejemplo en febrero. Después te preguntaré si quieres borrar los registros para empezar la siguiente temporada de cero.</p>
         <div class="campo" style="margin:0 0 10px"><label>Nombre de la temporada</label>
           <input type="text" id="histNombre" maxlength="60" placeholder="Ej: Matrícula oct–nov 2026"></div>
         <div class="fila" style="margin:0">
-          <button class="btn" id="histArchivar" style="width:auto;padding:10px 16px">📦 Archivar temporada actual</button>
+          <button class="btn" id="histArchivar" style="width:auto;padding:10px 16px">Archivar temporada actual</button>
         </div>
         <div id="histAviso"></div>
         <div id="histAdminLista"></div>
       </div>
 
       <div class="panel-admin-bloque">
-        <b>📰 Noticias para todos</b>
-        <p>Escribe una noticia y aparecerá en la sección <b>📰 Noticias</b> de todos los asesores, con una insignia de «nuevo» hasta que la abran. No sale como ventana al entrar a la web.</p>
+        <b>Noticias para todos</b>
+        <p>Escribe una noticia y aparecerá en la sección <b>Noticias</b> de todos los asesores, con una insignia de «nuevo» hasta que la abran. No sale como ventana al entrar a la web.</p>
         <div class="campo" style="margin:0 0 10px"><label>Tipo</label>
           <select id="avTipo">
-            <option value="mejora">✨ Mejora de la web</option>
-            <option value="aviso">📢 Aviso</option>
-            <option value="importante">⚠️ Importante</option>
-            <option value="felicitacion">🎉 Felicitación</option>
+            <option value="mejora">Mejora de la web</option>
+            <option value="aviso">Aviso</option>
+            <option value="importante">Importante</option>
+            <option value="felicitacion">Felicitación</option>
           </select></div>
         <div class="campo" style="margin:0 0 10px"><label>Título</label>
-          <input type="text" id="avTitulo" maxlength="120" placeholder="Ej: ¡Nueva mejora en la web!"></div>
+          <input type="text" id="avTitulo" maxlength="120" placeholder="Ej.: Nueva mejora en la web"></div>
         <div class="campo" style="margin:0 0 10px"><label>Mensaje</label>
           <textarea id="avTexto" rows="7" maxlength="3000" placeholder="Cuéntales qué cambió o qué deben saber…"></textarea><div class="av-cont" id="avCont">0 / 3000</div></div>
         <div class="fila" style="margin:0">
-          <button class="btn" id="avPublicar" style="width:auto;padding:10px 16px">📣 Publicar noticia</button>
-          <button class="btn gris" id="avVista" style="width:auto;padding:10px 16px">👁 Vista previa</button>
+          <button class="btn" id="avPublicar" style="width:auto;padding:10px 16px">Publicar noticia</button>
+          <button class="btn gris" id="avVista" style="width:auto;padding:10px 16px">Vista previa</button>
         </div>
         <div id="avLista"></div>
       </div>
@@ -1232,7 +1120,7 @@ tbody tr:hover .pos{transform:scale(1.18) rotate(-8deg)}
     </div>
 
     <div id="loginPaso2" style="display:none">
-      <h3>¡Bienvenido, <span id="loginPaso2Nombre"></span>!</h3>
+      <h3>Bienvenido, <span id="loginPaso2Nombre"></span></h3>
       <p class="login-sub">
         Como es tu primera vez, guardemos estos datos en tu usuario para que no tengas
         que escribirlos cada vez que entres.
@@ -1272,7 +1160,7 @@ tbody tr:hover .pos{transform:scale(1.18) rotate(-8deg)}
 <!-- ---------- RECORDATORIO de temporada de matrícula ---------- -->
 <div class="login-overlay" id="recordatorioOverlay">
   <div class="login-card boleto" style="border-left-color:var(--teal)">
-    <h3 id="recTitulo">¡Vamos!</h3>
+    <h3 id="recTitulo">Resumen de la temporada</h3>
     <p class="login-sub" id="recTexto"></p>
     <button class="btn" id="recCerrar">Entendido</button>
   </div>
@@ -1496,7 +1384,7 @@ function pintarSesion(){
     btn.textContent = 'Cambiar';
     var comparte = esPublico(sesion.clave);
     btnP.style.display = '';
-    btnP.textContent = comparte ? '💰 Monto visible' : '🔒 Monto privado';
+    btnP.textContent = comparte ? 'Monto visible' : 'Monto privado';
     btnP.title = comparte
       ? 'Los demás pueden ver tu monto acumulado. Toca para ocultarlo.'
       : 'Solo tú ves tu monto acumulado. Toca para compartirlo con el equipo.';
@@ -1744,7 +1632,7 @@ $('btnAdmin').onclick = function(){
   if (clave === null) return;
   if (clave !== CLAVE_LIMPIAR) return alert('Clave incorrecta.');
   modoAdmin = true;
-  $('btnAdmin').textContent = '🛠 Admin activo';
+  $('btnAdmin').textContent = 'Admin activo';
   $('btnAdmin').style.background = 'var(--teal)';
   $('btnAdmin').style.color = '#fff';
   $('panelAdmin').style.display = 'block';
@@ -1755,7 +1643,7 @@ $('btnAdmin').onclick = function(){
 
 $('salirAdmin').onclick = function(){
   modoAdmin = false;
-  $('btnAdmin').textContent = '🛠 Modo admin';
+  $('btnAdmin').textContent = 'Modo admin';
   $('btnAdmin').style.background = '';
   $('btnAdmin').style.color = '';
   $('panelAdmin').style.display = 'none';
@@ -1818,18 +1706,18 @@ function pintarTemporadaBanner(){
 
   if (hoy < temporada.inicio) {
     var f = diffDias(hoy, temporada.inicio);
-    estado = 'antes'; marca = '🚩'; prog = 0;
+    estado = 'antes'; marca = ''; prog = 0;
     titulo = f === 1 ? 'Empieza mañana' : 'Empieza en ' + f + ' días';
-    chipB = '⏳ Próximamente'; chipS = total + ' días de campaña';
+    chipB = 'Próximamente'; chipS = total + ' días de campaña';
   } else if (hoy > temporada.fin) {
-    estado = 'fin'; marca = '🏆'; prog = 100;
-    titulo = '¡Temporada finalizada!';
-    chipB = '✅ Cerrada'; chipS = 'terminó el ' + fechaBonita(temporada.fin);
+    estado = 'fin'; marca = ''; prog = 100;
+    titulo = 'Temporada finalizada';
+    chipB = 'Cerrada'; chipS = 'terminó el ' + fechaBonita(temporada.fin);
   } else {
     var rest = total - dia;
-    estado = 'en-curso'; marca = '🚀'; prog = Math.max(2, Math.min(100, dia / total * 100));
+    estado = 'en-curso'; marca = ''; prog = Math.max(2, Math.min(100, dia / total * 100));
     titulo = 'Día ' + dia + ' de ' + total;
-    chipB = '🔥 En curso'; chipS = rest === 0 ? '¡Hoy es el último día!' : 'faltan ' + rest + ' día' + (rest === 1 ? '' : 's');
+    chipB = 'En curso'; chipS = rest === 0 ? 'hoy es el último día' : 'faltan ' + rest + ' día' + (rest === 1 ? '' : 's');
   }
   $('tbTitulo').textContent = titulo;
   $('tbIni').textContent = fechaBonita(temporada.inicio);
@@ -1872,12 +1760,12 @@ function intentarRecordatorio(){
   var diaActual = diffDias(temporada.inicio, hoy) + 1;
   var diasTotales = diffDias(temporada.inicio, temporada.fin) + 1;
 
-  $('recTitulo').textContent = '¡Vamos, ' + sesion.nombre.split(' ')[0] + '!';
+  $('recTitulo').textContent = 'Resumen de la temporada · ' + sesion.nombre.split(' ')[0];
   $('recTexto').innerHTML =
     'Día <b>' + diaActual + '</b> de <b>' + diasTotales + '</b> de la temporada de matrícula.<br><br>' +
-    'Llevas acumulado hasta hoy: <b>' + soles(neto) + '</b><br>' +
-    'Has hecho en total <b>' + horas.toFixed(2) + ' horas</b> extra en ' + propios.length +
-    ' día' + (propios.length === 1 ? '' : 's') + '.<br><br>¡Sigue así!';
+    'Acumulado hasta hoy: <b>' + soles(neto) + '</b><br>' +
+    'Total de horas extra: <b>' + horas.toFixed(2) + ' h</b> en ' + propios.length +
+    ' día' + (propios.length === 1 ? '' : 's') + ' registrados.';
   $('recordatorioOverlay').classList.add('on');
 
   try { localStorage.setItem(flagKey, String(ahora)); } catch(e){}
@@ -1937,17 +1825,17 @@ function calcular(d){
            h25:0, h35:0, hDesc:0, antes:0, despues:0, refri:0, avisos:[]};
 
   if (j.libre) r.avisos.push(d.turno === 'front'
-    ? '📅 El turno Front no trabaja los domingos: se toma como día de descanso trabajado.'
-    : '📅 En tu horario configurado este día es descanso: se toma como día de descanso trabajado.');
+    ? 'El turno Front no trabaja los domingos: se toma como día de descanso trabajado.'
+    : 'En tu horario configurado este día es descanso: se toma como día de descanso trabajado.');
   if (rest100) {
     // Día de descanso o feriado trabajado sin compensación: todo el tiempo va al 100%.
     r.hDesc = (fin - ini) / 60;
     r.avisos.push('Sin descanso sustitutorio: pago del día + sobretasa 100% (D.Leg. 713).');
   } else {
     if (descanso) r.avisos.push('Con descanso sustitutorio: se compensa con otro día libre, sin sobretasa. Solo lo que esté fuera de tu horario cuenta como sobretiempo.');
-    if (w === 0 && !descanso && (d.turno === 'am' || d.turno === 'pm')) r.avisos.push('📅 Domingo rotativo: al trabajar este domingo, tu descanso de la semana es el sábado.');
+    if (w === 0 && !descanso && (d.turno === 'am' || d.turno === 'pm')) r.avisos.push('Domingo rotativo: al trabajar este domingo, tu descanso de la semana es el sábado.');
     if (w === 6 && !descanso && (d.turno === 'am' || d.turno === 'pm') && sesion && trabajoDomingoDespues(d.fecha))
-      r.avisos.push('📅 Ya registraste el domingo de este fin de semana, así que este sábado es tu descanso. Si trabajaste, marca «Trabajé en mi día de descanso».');
+      r.avisos.push('Ya registraste el domingo de este fin de semana, así que este sábado es tu descanso. Si trabajaste, marca «Trabajé en mi día de descanso».');
     r.antes   = Math.max(0, aMin(j.ini) - ini);
     r.despues = Math.max(0, fin - aMin(j.fin));
     r.refri   = d.refri ? j.brk : 0;              // solo suma si ese día tiene refrigerio
@@ -1962,7 +1850,7 @@ function calcular(d){
   }
 
   if (fin > 1320) r.avisos.push('Trabajo después de las 22:00: puede corresponder sobretasa nocturna, no incluida aquí.');
-  if (fin > 1440) r.avisos.push('🌙 Este turno cruzó la medianoche: la hora de salida que escribiste fue tomada como del día siguiente.');
+  if (fin > 1440) r.avisos.push('Este turno cruzó la medianoche: la hora de salida que escribiste fue tomada como del día siguiente.');
   r.cruzaMedianoche = fin > 1440;
 
   r.horas = r.h25 + r.h35 + r.hDesc;
@@ -2028,10 +1916,10 @@ function renderCalculo(d, opts){
 
   /* ---------- aviso de estado en vivo, si aplica ---------- */
   if (opts.enPausa) {
-    h += '<div class="aviso w" style="margin-bottom:12px">⏸️ <b>En pausa (break)</b> — el cálculo está ' +
+    h += '<div class="aviso w" style="margin-bottom:12px"><b>En pausa (break)</b> — el cálculo está ' +
       'congelado hasta que toques «Terminar break».</div>';
   } else if (opts.live) {
-    h += '<div class="aviso i" style="margin-bottom:12px">🔴 <b>En vivo</b> — esto se actualiza solo ' +
+    h += '<div class="aviso i" style="margin-bottom:12px"><b>En vivo</b> — esto se actualiza solo ' +
       'mientras tu reloj sigue corriendo. Al marcar salida, queda fijo y puedes guardar tu registro.</div>';
   }
 
@@ -2053,7 +1941,7 @@ function renderCalculo(d, opts){
 
   h += li('', r.dia + (d.feriado ? ' <span class="tag dsc">Feriado</span>' : '') +
     (d.ddesc ? ' <span class="tag dsc">Mi descanso</span>' : '') +
-    (r.cruzaMedianoche ? ' <span class="tag dsc">🌙 Cruza medianoche</span>' : ''),
+    (r.cruzaMedianoche ? ' <span class="tag dsc">Cruza medianoche</span>' : ''),
     r.jor.ini + ' – ' + (opts.live ? 'ahora' : r.jor.fin));
   h += li('sub', 'Tiempo normal trabajado (sin el extra)', r.trab.toFixed(2) + ' h');
   if (r.antes)   h += li('sub', 'Llegaste antes de tu hora de entrada',   hhmm(r.antes) + ' h');
@@ -2125,7 +2013,7 @@ function agregar(d){
 var editandoId = null, TXT_GUARDAR = $('guardar').textContent;
 function pintarEdicion(){
   $('editBanner').style.display = editandoId ? '' : 'none';
-  $('guardar').textContent = editandoId ? '💾 Guardar cambios' : TXT_GUARDAR;
+  $('guardar').textContent = editandoId ? 'Guardar cambios' : TXT_GUARDAR;
 }
 function entrarEdicion(id){
   var r = registros.filter(function(x){ return x.id === id; })[0];
@@ -2266,8 +2154,8 @@ function pintar(){
       '<td class="num">' + (r.h25 ? r.h25.toFixed(2) : '—') + '</td>' +
       '<td class="num">' + (r.h35 ? r.h35.toFixed(2) : '—') + '</td>' +
       '<td class="num">' + (r.hDesc ? r.hDesc.toFixed(2) + (r.sust ? ' *' : '') : '—') + '</td>' +
-      '<td class="num money' + (veo ? ' rojo' : '') + '">' + (veo ? soles(r.neto) : '<span style="color:var(--linea);font-size:.8rem">🔒 privado</span>') + '</td>' +
-      '<td style="white-space:nowrap">' + (esTuyo ? '<button type="button" class="btn mini" data-edit="' + r.id + '" title="Editar este registro">✏️</button> ' : '') + ((esTuyo || modoAdmin)
+      '<td class="num money' + (veo ? ' rojo' : '') + '">' + (veo ? soles(r.neto) : '<span style="color:var(--gris);font-size:.8rem">Privado</span>') + '</td>' +
+      '<td style="white-space:nowrap">' + (esTuyo ? '<button type="button" class="btn mini" data-edit="' + r.id + '" title="Editar este registro">Editar</button> ' : '') + ((esTuyo || modoAdmin)
         ? '<button class="btn mini" onclick="borrar(\'' + r.id + '\')" title="Eliminar">✕</button>'
         : '<span class="btn mini" style="opacity:.28;cursor:default" title="Solo el autor puede borrar su registro">✕</span>') +
       '</td></tr>';
@@ -2330,9 +2218,9 @@ function pintar(){
       '<td class="num">' + e.hDesc.toFixed(2) + '</td>' +
       '<td class="num rojo">' + e.horas.toFixed(2) + ' <span style="opacity:.6;font-size:.8em">(' + hm(e.horas) + ')</span></td>' +
       '<td><div class="barra"><i data-w="' + (e.horas / maxH * 100).toFixed(1) + '"></i></div></td>' +
-      '<td class="num money">' + (veoE ? '<b>' + soles(e.neto) + '</b>' : '<span style="color:var(--linea);font-size:.8rem">🔒 privado</span>') + '</td>' +
+      '<td class="num money">' + (veoE ? '<b>' + soles(e.neto) + '</b>' : '<span style="color:var(--gris);font-size:.8rem">Privado</span>') + '</td>' +
       '<td><button type="button" class="btn mini btn-xl" style="white-space:nowrap" data-c="' + esc(e.claveNombre) +
-        '" title="Descargar el Excel de ' + esc(e.nombre) + '">⬇ Excel</button></td>' +
+        '" title="Descargar el Excel de ' + esc(e.nombre) + '">Excel</button></td>' +
       '</tr>';
   }
   if (lista.length) {
@@ -2789,177 +2677,8 @@ if ('IntersectionObserver' in window) {
 /* ===== DUO: frases motivadoras, cambios de puesto y celebraciones ===== */
 (function(){
 var LS = 'duo_rank_v1';
-var F = {
-  /* --- tú subes --- */
-  miSube: [
-    'Subiste y tu billetera lo nota 💸',
-    'Piensa en todo lo que vas a poder comprar con estas horas 🛍️',
-    'Dejaste atrás a {rival}… y ni te despeinaste 💅',
-    '{rival} sintió tu respiración en la nuca, y ya la dejaste atrás 😏',
-    'Ese puesto te queda mejor que la ropa nueva 😎',
-    'Cada hora extra es un antojo que ya no tienes que pensar dos veces 🍕',
-    'Ese puesto huele a quincena gorda 💰',
-    'Tu yo del futuro ya está armando la lista de compras 🛒',
-    'Qué rico se siente subir. Imagínate lo que se siente cobrar 😌',
-    'Subiste. ¿Y si vamos por uno más? Nadie te lo prohíbe 😈',
-    'Más horas, más billete, más sonrisa 😁',
-    'Con ese ritmo te alcanza hasta para el gustito del mes 🎁',
-    'Hoy toca presumir un poquito, te lo ganaste 😎',
-    'Se te nota el hambre de ganar, ¡y qué bien te queda! 🔥',
-    'El ranking cambia, tu ambición también. ¡Dale! 🚀',
-    'Le ganaste a {rival}. Hoy el café lo invita otra persona ☕'
-  ],
-  /* --- tú bajas --- */
-  miBaja: [
-    'Bajaste, pero tranqui: una buena jornada y recuperas todo 💪',
-    '{rival} te pasó y ya anda celebrando… ¿vas a dejar que pase? 😏',
-    '¿Te vas a quedar ahí? Piensa en todo lo que podrías comprar con esas horas 🛍️',
-    'Ese puesto no es tuyo para siempre, pero tampoco lo regales 😤',
-    'Se aceptan apuestas: ¿cuánto tardas en recuperarlo? ⏱️',
-    '{rival} te quitó el puesto… y tú tienes todo para quitárselo de vuelta 🎯',
-    'Una mala racha no define a nadie. Una buena semana sí 🚀',
-    'Tu billetera te pide revancha 💸',
-    'Bajar es solo agarrar impulso 🏹',
-    '¿Dónde quedó ese hambre de ranking? ¡Que vuelva! 🍽️',
-    'Respira, toma tu cafecito y vuelve con todo ☕',
-    'El sueldo no se gana solo, ¿o sí? 😅',
-    'Ya sabes lo que toca: demostrarle a {rival} quién manda 😈',
-    'Hoy te ganaron el puesto, mañana les ganas la historia 🔥'
-  ],
-  /* --- tú llegas al #1 --- */
-  miTop1: [
-    '¡NÚMERO 1! Hoy hasta el café te sabe a victoria ☕',
-    'Qué rico se siente mirar a todos desde arriba 😎',
-    'Líder del ranking: ahora toca defender la corona 🛡️',
-    'Con esa corona, ¿qué te vas a comprar primero? 🛍️',
-    'El resto viene detrás de ti… y lo saben 😏',
-    'Hoy mandas tú. Mañana también, si sigues así 💪',
-    'Esfuerzo que se nota y billetera que lo agradece 💰',
-    'Mucho cuidado, que todos van a querer quitarte esa corona 👀'
-  ],
-  /* --- tú llegas al podio (2.º o 3.º) --- */
-  miPodio: [
-    '¡Al podio! Solo falta un empujoncito para el oro 🥇',
-    'Ya estás en el podio. ¿Y si vamos por la corona? 👀',
-    'Podio asegurado, ahora a perseguir al líder 🏃',
-    'Qué gusto verte ahí arriba, ¡pero no te acomodes! 😎',
-    '{rival} cayó un puesto y tú subes: así es el juego 😏',
-    'Podio en el bolsillo, ¿y si la próxima semana va el oro? 💰',
-    'Ahí arriba se ve bonito. Imagina cómo se ve la quincena 🛒'
-  ],
-  /* --- otro sube (lo vemos todos) --- */
-  otroSube: [
-    '{nom} sube al puesto {pos}… ¿alguien más se anima? 😏',
-    '{nom} se puso las pilas y dejó atrás a {rival} 🔥',
-    '{rival}, ¿viste eso? {nom} anda con hambre 👀',
-    '{nom} subió: el sueldo de fin de mes ya le sonríe 💸',
-    'Alguien está pensando en todo lo que va a comprar… y es {nom} 🛍️',
-    '¡Atención! {nom} está acelerando. ¿Te dejas? 🚀',
-    '{nom} no viene a participar, viene a ganar 🏆',
-    'Mucha calma, {rival}… {nom} ya te pisa los talones 😈',
-    'Se calienta la competencia: {nom} no se rinde 🔥',
-    '{nom} subió y el ranking tembló 📈',
-    '{nom} está trabajando duro y se nota. ¿Y los demás? 😏',
-    'A {nom} le brillan los ojos viendo la quincena 💰'
-  ],
-  /* --- otro baja (lo vemos todos) --- */
-  otroBaja: [
-    '{nom} bajó al puesto {pos}… ¡ahora es su momento de contraatacar! 😤',
-    '{rival} le ganó el puesto a {nom}. ¿Habrá revancha? 🍿',
-    '{nom}, el ranking te llama: ¡a recuperar lo tuyo! 🎯',
-    'Ay, {nom}… ¿vas a dejar que {rival} presuma? 😏',
-    'Un resbalón no es una caída, {nom}. ¡Arriba! 💪',
-    '{nom} bajó, pero una buena tarde cambia todo ⏱️',
-    'Se abre la pelea por el puesto de {nom} 🥊',
-    '{nom}, piensa en lo que podrías comprar con esas horas que te faltan 🛒',
-    '{nom} se descuidó un ratito y {rival} aprovechó 😈',
-    'Todavía hay tiempo, {nom}: la revancha se juega hoy 🔥'
-  ],
-  /* --- otro llega al #1 --- */
-  otroLider: [
-    'Nuevo líder: {nom}. ¿Quién se atreve a quitarle la corona? 👑',
-    '{nom} llegó al #1. Los demás, a ponerse las pilas 😏',
-    'Cambio de trono: {nom} manda ahora 🏆',
-    '{nom} en la cima y {rival} mirando desde abajo 👀',
-    '¡Qué jugada, {nom}! Ahora a defender esa corona 🛡️',
-    'Alguien va a tener que esforzarse mucho para bajar a {nom} 😅',
-    '{nom} en el #1: ya se puede ir pensando en qué gastar 💰'
-  ],
-  /* --- otro entra al podio --- */
-  otroPodio: [
-    '{nom} entró al podio (puesto {pos}). ¡Cuidado con ese ritmo! 🔥',
-    '{nom} ya tiene lugar en el podio, ¿y tú? 😏',
-    'El podio tiene nuevo invitado: {nom} 🥳',
-    '{nom} se coló al podio sin pedir permiso 😎',
-    'Con {nom} en el podio, la cosa se pone interesante 🍿',
-    '{nom} subió al podio dejando atrás a {rival} 👀'
-  ],
-  /* --- tarjetas del podio --- */
-  top1: [
-    '¡Imparable! El número 1 no se rinde 🔥',
-    'Nadie te alcanza hoy ⚡',
-    'Leyenda de las horas extra 🏆',
-    'La corona le queda perfecta 👑',
-    'Desde arriba hasta el sueldo se ve mejor 💰',
-    'Ahora todos quieren esa corona… ¡a defenderla! 🛡️',
-    'Con ese ritmo, ¿qué te vas a comprar primero? 🛍️'
-  ],
-  top2: [
-    '¡Pisándole los talones al 1! 👀',
-    'Un empujón más y llegas a la cima 🚀',
-    'Plata brillante, oro cerca 🥈',
-    'Muy cerca de la corona… ¿te animas? 😏',
-    'El oro está a un buen turno de distancia 💸',
-    'Segundo puesto, hambre de primero 🔥'
-  ],
-  top3: [
-    '¡Con podio en el bolsillo! 🥉',
-    'Estás en la élite, ¡sigue subiendo! 💪',
-    'Bronce con garra, ¡a por la plata! 🔥',
-    'Un poquito más y el podio se te queda chico 😎',
-    'Ahí arriba se ve bien, pero se ve mejor más arriba 😏',
-    'Con este ritmo, la quincena sonríe 💰'
-  ],
-  /* --- frase que rota arriba en la web --- */
-  banner: [
-    'Hoy es un gran día para sumar horas 🔥',
-    'Pequeños pasos, grandes resultados 🚀',
-    'Tu esfuerzo de hoy es tu ranking de mañana 🏆',
-    '¡Tú puedes con este turno! 💪',
-    'Constancia vence talento. ¡Dale! ⭐',
-    'Cada hora extra te acerca a la cima 👑',
-    'Respira, sonríe y sigue avanzando 🌈',
-    'El podio tiene un lugar con tu nombre 🥇',
-    'Piensa en todo lo que vas a poder comprar con tus horas extra 🛍️',
-    'Cada hora extra es un antojo que sí te puedes dar 🍕',
-    'El ranking no se sube solo… pero tú sí puedes 😏',
-    'Alguien allá arriba está sudando. ¿Lo alcanzas? 👀',
-    'Tu billetera te manda saludos y pide más horas 💸',
-    'Si no te animas tú, se anima otro. ¡Dale! 🔥',
-    'Un día más, un paso más cerca del gustito del mes 🎁',
-    'Hoy puedes ser el nombre que todos quieran superar 😎',
-    'Las horas extra de hoy son las vacaciones de mañana 🏖️',
-    'Pica el hambre de ganar… ¿a qué esperas? 🍽️',
-    'No es suerte, es constancia (y un poquito de ambición) 💪',
-    'Que el café sea fuerte y el ranking también ☕',
-    '¿Te ganaron el puesto? Ya sabes qué hacer 🥊',
-    'Quien persevera, cobra. Así de simple 💰',
-    'Piensa en esa compra que tanto quieres… y trabaja por ella 🛒',
-    'Los que suben hoy son los que presumen mañana 😏'
-  ],
-  /* --- al guardar un registro --- */
-  guardar: [
-    '¡Otro día al marcador! 🎯',
-    'Constancia pura, así se gana 🏆',
-    'Tu esfuerzo suma. ¡Orgullo! 🌟',
-    '¡Registro listo! Descansa un poquito 😎',
-    '¡Otra compra más para tu lista! 🛒',
-    'Ese billete ya viene en camino 💸',
-    'Tu yo del futuro te lo agradece 🙌',
-    'Así se hace: horas hoy, gustitos mañana 🎁'
-  ]
-};
-var MED = ['','🥇','🥈','🥉'];
+var F = {};   /* frases motivadoras retiradas (estilo formal) */
+var MED = ['','1.º','2.º','3.º'];
 var dia = Math.floor(Date.now() / 864e5);
 function hash(s){ var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
 function pick(a, seed){ return a[Math.abs(seed) % a.length]; }
@@ -2983,6 +2702,7 @@ function siguiente(){
   }, o.grande ? 4800 : 3500);
 }
 function confeti(n){
+  return;   /* sin confeti (estilo formal) */
   var cols = ['#FF0E49','#FFC800','#1CB0F6','#FFFFFF','#FF6B8E','#CE82FF'];
   for (var i = 0; i < n; i++) {
     var p = el('div', 'duo-conf');
@@ -3045,25 +2765,17 @@ function frase(pool, e){
 }
 
 function anunciar(e){
-  var nom = esc(e.nom), top = e.n <= 3;
-  if (e.yo) {
-    if (e.tipo === 'baja')
-      return toast({em: '💪', titulo: 'Bajaste al puesto ' + e.n, texto: frase(F.miBaja, e), tipo: 'baja', grande: true});
-    return toast({em: e.n === 1 ? '👑' : (top ? MED[e.n] : '🚀'),
-      titulo: e.n === 1 ? '¡ERES EL Nº 1!' : (e.tipo === 'nuevo' ? '¡Entraste al ranking en el puesto ' : '¡Subiste al puesto ') + e.n + '!',
-      texto: frase(e.n === 1 ? F.miTop1 : (top ? F.miPodio : F.miSube), e), tipo: 'sube', grande: true, confeti: true});
-  }
-  if (e.tipo === 'baja')
-    return toast({em: '👀', titulo: nom + ' bajó al puesto ' + e.n, texto: frase(F.otroBaja, e)});
-  if (e.n === 1)
-    return toast({em: '👑', titulo: nom + ' es el nuevo líder', texto: frase(F.otroLider, e), tipo: 'podio', confeti: true});
-  if (top && e.antes > 3)
-    return toast({em: MED[e.n], titulo: nom + ' entró al podio (puesto ' + e.n + ')', texto: frase(F.otroPodio, e), tipo: 'podio', confeti: true});
-  toast({em: top ? MED[e.n] : '🔥', titulo: nom + ' subió al puesto ' + e.n, texto: frase(F.otroSube, e)});
+  // Estilo formal: solo se informa el cambio de tu propio puesto, sin frases ni avisos sobre otras personas.
+  if (!e.yo) return;
+  if (e.tipo === 'nuevo')
+    return toast({em: '', titulo: 'Ingresaste al ranking', texto: 'Tu posición actual es el puesto ' + e.n + '.', tipo: 'sube'});
+  toast({em: '', titulo: 'Tu posición en el ranking cambió',
+    texto: 'Pasaste del puesto ' + e.antes + ' al puesto ' + e.n + '.', tipo: e.tipo === 'baja' ? 'baja' : 'sube'});
 }
 
 /* ----- frase en cada tarjeta del podio ----- */
 function podioFrases(){
+  return;   /* sin frases (estilo formal) */
   var ps = document.querySelectorAll('#podio .pod');
   for (var i = 0; i < ps.length; i++) {
     var q = ps[i].querySelector('.quien'), nom = q ? q.textContent : '';
@@ -3072,11 +2784,12 @@ function podioFrases(){
 }
 
 /* ----- banner motivador con tu puesto ----- */
-var banner = null, bi = dia % F.banner.length;
+var banner = null, bi = 0;
 function ponerBanner(){
+  return;   /* sin banner motivador (estilo formal) */
   if (banner) return;
   var w = document.querySelector('.wrap'); if (!w) return;
-  banner = el('div', 'duo-banner', '<span class="mascota">🔥</span><div class="burbuja"></div><span class="duo-chip" style="display:none"></span>');
+  banner = el('div', 'duo-banner', '<span class="mascota"></span><div class="burbuja"></div><span class="duo-chip" style="display:none"></span>');
   w.insertBefore(banner, w.firstChild);
   var b = banner.querySelector('.burbuja');
   b.textContent = F.banner[bi];
@@ -3099,9 +2812,9 @@ var _ag = agregar;
 agregar = function(d){
   var r = calcular(d);
   return _ag(d).then(function(x){
-    toast({em: r.horas > 0 ? '⚡' : '✅',
-      titulo: r.horas > 0 ? '¡+' + r.horas.toFixed(2) + ' h al marcador!' : '¡Registro guardado!',
-      texto: pick(F.guardar, hash(d.fecha) + Date.now() % 9), tipo: 'sube', confeti: r.horas > 0});
+    toast({em: '', titulo: 'Registro guardado',
+      texto: r.horas > 0 ? 'Se registraron ' + r.horas.toFixed(2) + ' h de sobretiempo.' : 'El día quedó registrado sin horas extra.',
+      tipo: 'sube'});
     return x;
   });
 };
@@ -3125,7 +2838,7 @@ ponerBanner();
     var s = document.getElementById('duo-oscuro');
     if (s) { s.disabled = (tema === 'claro'); if (s.sheet) s.sheet.disabled = (tema === 'claro'); }
     document.documentElement.setAttribute('data-tema', tema);
-    bt.textContent = tema === 'claro' ? '🌙 Modo oscuro' : '☀️ Modo blanco';
+    bt.textContent = tema === 'claro' ? 'Modo oscuro' : 'Modo claro';
   }
   bt.onclick = function(){
     tema = tema === 'claro' ? 'oscuro' : 'claro';
@@ -3135,7 +2848,7 @@ ponerBanner();
   aplicarTema();
 
   /* ---------- noticias ---------- */
-  var TIPOS = {mejora:['✨', 'Mejora de la web'], aviso:['📢', 'Aviso'], importante:['⚠️', 'Importante'], felicitacion:['🎉', 'Felicitación']};
+  var TIPOS = {mejora:['', 'Mejora de la web'], aviso:['', 'Aviso'], importante:['', 'Importante'], felicitacion:['', 'Felicitación']};
   var MES3 = ['ene','feb','mar','abr','may','jun','jul','ago','set','oct','nov','dic'];
   var avisos = [], visto = [], iniciado = false, abierto = null, nuevosAhora = {};
   try { visto = JSON.parse(localStorage.getItem('sise_avisos_vistos') || '[]'); } catch(e){}
@@ -3151,7 +2864,7 @@ ponerBanner();
 
   function pintarBoton(){
     var n = pendientes();
-    bn.innerHTML = '📰 Noticias' + (n ? '<span class="nb">' + n + '</span>' : '');
+    bn.innerHTML = 'Noticias' + (n ? '<span class="nb">' + n + '</span>' : '');
   }
   function tarjeta(a, nuevo){
     var k = claveTipo(a.tipo), tp = TIPOS[k];
@@ -3166,7 +2879,7 @@ ponerBanner();
     act.forEach(function(a){ if (visto.indexOf(a.id) < 0) nuevosAhora[a.id] = true; });
     abierto.querySelector('.not-lista').innerHTML = act.length
       ? act.map(function(a){ return tarjeta(a, nuevosAhora[a.id]); }).join('')
-      : '<div class="not-vacio"><span>📭</span>Todavía no hay noticias.<br>¡Vuelve pronto!</div>';
+      : '<div class="not-vacio"><span></span>Todavía no hay noticias.</div>';
     act.forEach(function(a){ marcarVisto(a.id); });
     pintarBoton();
   }
@@ -3176,7 +2889,7 @@ ponerBanner();
     var ov = document.createElement('div');
     ov.className = 'noticias-ov';
     ov.innerHTML = '<aside class="noticias" role="dialog" aria-label="Noticias"><div class="not-head">' +
-      '<div style="flex:1"><h2>📰 Noticias</h2><small>Novedades y mejoras de la web</small></div>' +
+      '<div style="flex:1"><h2>Noticias</h2><small>Novedades y mejoras de la web</small></div>' +
       '<button type="button" class="not-x" aria-label="Cerrar">✕</button></div><div class="not-lista"></div></aside>';
     document.body.appendChild(ov);
     abierto = ov;
@@ -3234,7 +2947,7 @@ ponerBanner();
     marcarVisto(ref.id);   // quien la publica no necesita verla como "nueva"
     ref.set({titulo:t, texto:x, tipo:tipo, ts:Date.now(), activo:true,
              creado:firebase.firestore.FieldValue.serverTimestamp()})
-      .then(function(){ b.disabled = false; $('avTitulo').value = ''; $('avTexto').value = ''; cuenta(); alert('Noticia publicada. Los asesores la verán en 📰 Noticias.'); })
+      .then(function(){ b.disabled = false; $('avTitulo').value = ''; $('avTexto').value = ''; cuenta(); alert('Noticia publicada. Los asesores la verán en Noticias.'); })
       .catch(function(e){
         b.disabled = false;
         alert(e.code === 'permission-denied'
@@ -3247,7 +2960,7 @@ ponerBanner();
     if (!t || !x) return alert('Escribe un título y un mensaje para ver la vista previa.');
     var ov = document.createElement('div');
     ov.className = 'avisopop-ov';
-    ov.innerHTML = '<div class="avisopop" style="text-align:left"><div class="ap-pie" style="text-align:center">Vista previa — así se verá en 📰 Noticias</div>' +
+    ov.innerHTML = '<div class="avisopop" style="text-align:left"><div class="ap-pie" style="text-align:center">Vista previa — así se verá en Noticias</div>' +
       tarjeta({titulo:t, texto:x, tipo:$('avTipo').value, ts:Date.now()}, true) +
       '<div style="height:16px"></div><button type="button" class="btn">Cerrar vista previa</button></div>';
     document.body.appendChild(ov);
@@ -3263,66 +2976,8 @@ ponerBanner();
 })();
 </script>
 <script id="duo-vida-js">
-/* ===== FONDO CON VIDA: monedas, chispas y brillos + efectos al tocar y al guardar ===== */
-(function(){
-  function rnd(a, b){ return a + Math.random() * (b - a); }
-  var fondo = document.createElement('div');
-  fondo.className = 'fondo-vida';
-  fondo.innerHTML = '<i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i>';
-  var i, c, n = window.innerWidth < 600 ? 8 : 16;
-  for (i = 0; i < n; i++) {
-    c = document.createElement('div');
-    c.className = 'moneda';
-    c.style.cssText = '--x:' + rnd(2, 96).toFixed(1) + '%;--s:' + Math.round(rnd(22, 54)) + 'px;--d:' + rnd(16, 30).toFixed(1) + 's;' +
-      '--r:-' + rnd(0, 28).toFixed(1) + 's;--g:' + rnd(2.2, 4.5).toFixed(1) + 's;--o:' + rnd(.45, .85).toFixed(2) + ';--dx:' + Math.round(rnd(-70, 70)) + 'px';
-    c.innerHTML = '<i>' + (i % 3 ? 'S/' : '$') + '</i>';
-    fondo.appendChild(c);
-  }
-  for (i = 0; i < 9; i++) {
-    c = document.createElement('div');
-    c.className = 'chispa';
-    c.textContent = '✦';
-    c.style.cssText = '--x:' + rnd(2, 96).toFixed(1) + '%;--y:' + rnd(4, 92).toFixed(1) + '%;--s:' + Math.round(rnd(12, 26)) + 'px;--r:' + rnd(0, 3).toFixed(1) + 's';
-    fondo.appendChild(c);
-  }
-  document.body.insertBefore(fondo, document.body.firstChild);
-
-  /* lluvia de monedas (al guardar un registro con horas extra) */
-  function lluvia(cant){
-    if (window.SISE_SND) SISE_SND.moneda();
-    for (var k = 0; k < cant; k++) (function(){
-      var m = document.createElement('div');
-      m.className = 'moneda-lluvia';
-      m.style.cssText = 'left:' + rnd(2, 96).toFixed(1) + 'vw;--s:' + Math.round(rnd(24, 46)) + 'px;--d:' + rnd(1.8, 3.4).toFixed(2) + 's;' +
-        '--r:' + rnd(0, .9).toFixed(2) + 's;--g:' + rnd(.8, 1.6).toFixed(2) + 's;--dx:' + Math.round(rnd(-60, 60)) + 'px';
-      m.innerHTML = '<i>S/</i>';
-      document.body.appendChild(m);
-      setTimeout(function(){ m.remove(); }, 4800);
-    })();
-  }
-  window.SISE_FX = {lluvia: lluvia};
-  var _ag = agregar;
-  agregar = function(d){
-    var r = calcular(d), conHoras = !!(r && r.horas > 0);
-    return _ag(d).then(function(x){ if (conHoras) lluvia(26); return x; });
-  };
-
-  /* mini monedas que saltan al tocar cualquier botón */
-  document.addEventListener('click', function(e){
-    var b = e.target.closest ? e.target.closest('.btn,#btnTema,#btnNoticias') : null;
-    if (!b) return;
-    if (window.SISE_SND) SISE_SND.clic();
-    var x = e.clientX, y = e.clientY;
-    if (!x && !y) { var rc = b.getBoundingClientRect(); x = rc.left + rc.width / 2; y = rc.top + rc.height / 2; }
-    for (var k = 0; k < 7; k++) (function(){
-      var p = document.createElement('i'), ang = rnd(0, Math.PI * 2), dist = rnd(36, 78);
-      p.className = 'moneda-pop';
-      p.style.cssText = 'left:' + x + 'px;top:' + y + 'px;--dx:' + Math.round(Math.cos(ang) * dist) + 'px;--dy:' + Math.round(Math.sin(ang) * dist - 24) + 'px';
-      document.body.appendChild(p);
-      setTimeout(function(){ p.remove(); }, 850);
-    })();
-  });
-})();
+/* Decoración animada retirada (estilo formal). Se deja la función vacía por compatibilidad. */
+window.SISE_FX = {lluvia: function(){}};
 </script>
 <script id="duo-mas-js">
 /* ===== SONIDOS · RACHAS · META DEL MES · HISTORIAL DE TEMPORADAS ===== */
@@ -3364,7 +3019,7 @@ ponerBanner();
   bs.id = 'btnSonido'; bs.type = 'button';
   if (acc) acc.insertBefore(bs, document.getElementById('btnTema'));
   function pintarSonido(){
-    bs.innerHTML = (sonidoOn ? '🔊' : '🔇') + '<span class="t"> Sonido</span>';
+    bs.innerHTML = 'Sonido<span class="t">: ' + (sonidoOn ? 'activado' : 'desactivado') + '</span>';
     bs.title = sonidoOn ? 'Sonidos activados (toca para apagarlos)' : 'Sonidos apagados (toca para activarlos)';
   }
   bs.onclick = function(){
@@ -3401,18 +3056,9 @@ ponerBanner();
 
   /* ================= RACHAS ================= */
   var RACHA = {
-    hito: ['¡{n} días seguidos! Tu billetera ya lo siente 💸',
-           '{n} días sin fallar: eso es hambre de ganar 🔥',
-           'Racha de {n}: con esa constancia, ¿qué te vas a comprar? 🛍️',
-           '¡{n} días en llamas! No la rompas, que da pena 😏',
-           '{n} días seguidos… los demás sudan solo de mirarte 👀',
-           'Racha de {n} días: así se juntan los gustitos del mes 🎁'],
-    nueva: ['¡Racha encendida! Un día más y se pone interesante 🔥',
-            'Dos días seguidos: ya huele a constancia 😏',
-            'La racha empezó. ¿Cuántos días aguantas? 💪'],
-    rota:  ['Tu racha de {n} días se rompió, pero hoy empieza otra. ¡A romper tu récord! 🚀',
-            'Se acabó la racha de {n}… ¿vas a dejar que quede ahí? 😈',
-            'Una racha rota es solo el comienzo de una más larga 💪']
+    hito: ['Llevas {n} días seguidos con registro.'],
+    nueva: ['Registraste dos días seguidos.'],
+    rota:  ['Tu racha anterior fue de {n} días.']
   };
   var HITOS = {3:1, 5:1, 7:1, 10:1, 14:1, 20:1, 30:1};
   function ymd(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -3445,13 +3091,13 @@ ponerBanner();
     var n = d.actual;
     if (n > a.actual) {
       if (HITOS[n]) {
-        mostrarToast({em:'🔥', titulo:'¡Racha de ' + n + ' días!', texto: fr(RACHA.hito, {n:n}), tipo:'sube', grande:true});
+        mostrarToast({em:'', titulo:'Racha de ' + n + ' días', texto: fr(RACHA.hito, {n:n}), tipo:'sube'});
         S.logro(); if (window.SISE_FX) SISE_FX.lluvia(18);
       } else if (n === 2) {
-        mostrarToast({em:'🔥', titulo:'¡Racha encendida!', texto: fr(RACHA.nueva), tipo:'sube'});
+        /* sin aviso al empezar una racha (estilo formal) */
       }
     } else if (!a.viva && a.ultima >= 3 && n === 1) {
-      mostrarToast({em:'💪', titulo:'Tu racha de ' + a.ultima + ' días se rompió', texto: fr(RACHA.rota, {n:a.ultima}), tipo:'baja'});
+      /* sin aviso al romperse una racha (estilo formal) */
     }
   }
   function chipRacha(){
@@ -3462,7 +3108,7 @@ ponerBanner();
     if (!r || !r.mejor) { c.style.display = 'none'; return; }
     c.style.display = '';
     c.className = 'duo-chip racha' + (r.viva ? '' : ' apagada');
-    c.textContent = r.viva ? '🔥 Racha: ' + r.actual + ' día' + (r.actual === 1 ? '' : 's') : '💤 Sin racha · mejor ' + r.mejor;
+    c.textContent = r.viva ? 'Racha: ' + r.actual + ' día' + (r.actual === 1 ? '' : 's') : 'Sin racha · mejor ' + r.mejor;
     c.title = 'Tu mejor racha: ' + r.mejor + ' días seguidos';
   }
   function rachasRanking(){
@@ -3471,7 +3117,7 @@ ponerBanner();
       var r = racha(b.getAttribute('data-c'));
       if (r.viva && r.actual >= 3) {
         var s = document.createElement('span');
-        s.className = 'racha-chip'; s.textContent = '🔥' + r.actual;
+        s.className = 'racha-chip'; s.textContent = r.actual + ' días';
         s.title = r.actual + ' días seguidos registrando';
         td.appendChild(s);
       }
@@ -3480,11 +3126,11 @@ ponerBanner();
 
   /* ================= META DE LA TEMPORADA DE MATRÍCULA (en soles netos) ================= */
   var META = {
-    p0:   ['Apenas empiezas: cada hora extra te acerca a esa compra que quieres 🛒', 'La meta está ahí… y tú tienes el hambre para alcanzarla 🍽️', 'Los grandes gustitos empiezan con una primera hora extra 🎁'],
-    p25:  ['Ya vas por buen camino, ¡no aflojes! 💪', 'Un cuarto de camino: la billetera ya te sonríe 😏', 'Piensa en lo que vas a comprar cuando sumes {falta} más 🛍️'],
-    p50:  ['Más de la mitad: ya hueles la meta 🔥', 'Faltan {falta} y esa compra es tuya 🛍️', 'Mitad del camino recorrida, ¡y se nota! 😎'],
-    p75:  ['¡Casi, casi! Solo faltan {falta} para lograrlo 🚀', 'Estás a nada de tu gustito de la temporada 💸', 'Ya casi la tienes. ¿Quién dijo que era difícil? 😏'],
-    p100: ['¡META CUMPLIDA! Hoy te toca darte un gustito 🎉', 'Meta lograda… ¿y si ponemos una más grande? 😈', '¡Lo lograste! Ahora sí, ve por esa compra que tanto querías 🛍️']
+    p0:   ['Te faltan {falta} para alcanzar tu meta.'],
+    p25:  ['Te faltan {falta} para alcanzar tu meta.'],
+    p50:  ['Superaste la mitad de tu meta. Te faltan {falta}.'],
+    p75:  ['Estás cerca de tu meta. Te faltan {falta}.'],
+    p100: ['Alcanzaste tu meta de la temporada.']
   };
   function tempActiva(){
     return (typeof temporada !== 'undefined' && temporada && temporada.activa && temporada.inicio && temporada.fin) ? temporada : null;
@@ -3542,16 +3188,16 @@ ponerBanner();
     return Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '');
   }
   function consejo(m){
-    if (m.terminada) return m.pct >= 100 ? '🏁 Temporada terminada: ¡alcanzaste tu meta!'
-      : '🏁 Temporada terminada: llegaste al ' + Math.round(m.pct) + '% de tu meta. Para la próxima matrícula ya sabes cuánto apuntar.';
-    if (m.falta <= 0) return '🎉 ¡Ya alcanzaste tu meta! Todo lo que sumes ahora es ganancia extra.';
+    if (m.terminada) return m.pct >= 100 ? 'Temporada terminada: alcanzaste tu meta.'
+      : 'Temporada terminada: llegaste al ' + Math.round(m.pct) + '% de tu meta. Este dato te sirve de referencia para la próxima matrícula.';
+    if (m.falta <= 0) return 'Alcanzaste tu meta. Lo que sumes desde ahora queda por encima de ella.';
     if (!m.tf) return 'Escribe tu sueldo en el formulario para que pueda calcular cuántas horas extra necesitas por día.';
     if (m.dr === 0) return 'Ya no quedan días hábiles en la temporada.';
     var t = 'Para sumar los ' + soles2(m.falta) + ' que te faltan necesitas ≈ ' + durTxt(m.horasTotal) + ' de horas extra: unas ' + durTxt(m.porDia) +
             ' por día durante los ' + m.dr + ' días hábiles que quedan.';
-    if (m.porDia > 4) t += ' ⚠️ Es un ritmo muy exigente (más de 4 h extra al día): quizá convenga ajustar la meta.';
-    else if (m.prom > 0) t += m.prom >= m.porDia ? ' ¡Vas por buen camino: a tu ritmo actual lo logras! 💪'
-      : ' Tu ritmo actual no alcanza: te faltan ≈ ' + Math.ceil((m.porDia - m.prom) * 60) + ' min más por día 🚀';
+    if (m.porDia > 4) t += ' Es un ritmo muy exigente (más de 4 h extra al día); conviene revisar la meta.';
+    else if (m.prom > 0) t += m.prom >= m.porDia ? ' A tu ritmo actual, alcanzas la meta.'
+      : ' A tu ritmo actual no alcanzas: necesitarías ≈ ' + Math.ceil((m.porDia - m.prom) * 60) + ' min más por día.';
     return t;
   }
   function tile(et, valor, sub, clave){
@@ -3569,44 +3215,44 @@ ponerBanner();
     card.style.display = '';
     var t = tempActiva(), html, cls = 'meta-card';
     if (!t) {
-      html = '<div class="meta-ico">🎯</div><div class="meta-cuerpo"><div class="meta-tit">Mi meta de la temporada</div>' +
-        '<div class="meta-frase">Cuando haya una temporada de matrícula activa podrás poner aquí tu meta en soles, y la web te dirá cuántas horas extra y cuántos días necesitas para alcanzarla 🛍️</div></div>';
+      html = '<div class="meta-ico"></div><div class="meta-cuerpo"><div class="meta-tit">Mi meta de la temporada</div>' +
+        '<div class="meta-frase">Cuando haya una temporada de matrícula activa podrás poner aquí tu meta en soles, y la web te dirá cuántas horas extra y cuántos días necesitas para alcanzarla</div></div>';
     } else {
       var pf = preferencias[sesion.clave] || {}, titulo = 'Mi meta de la temporada · ' + fechaBonita(t.inicio) + ' → ' + fechaBonita(t.fin);
       if (!(pf.metaTemp === idTemp(t) && +pf.metaValor > 0)) {
         var b = baseTemp(t);
-        html = '<div class="meta-ico">🎯</div><div class="meta-cuerpo"><div class="meta-tit">' + titulo + '</div>' +
+        html = '<div class="meta-ico"></div><div class="meta-cuerpo"><div class="meta-tit">' + titulo + '</div>' +
           '<div class="meta-frase">Ponte una meta en soles para esta temporada y te diré cuántas horas extra y cuántos días necesitas. ' +
-          (b.nd ? 'Hasta ahora llevas ' + soles2(b.neto) + ' netos.' : 'Aún no tienes registros en esta temporada.') + ' 🛍️</div></div>' +
-          '<button type="button" class="btn mini" data-meta="1">🎯 Poner mi meta</button>';
+          (b.nd ? 'Hasta ahora llevas ' + soles2(b.neto) + ' netos.' : 'Aún no tienes registros en esta temporada.') + '</div></div>' +
+          '<button type="button" class="btn mini" data-meta="1">Poner mi meta</button>';
       } else {
         var m = calcMeta(t, +pf.metaValor), pct = Math.round(m.pct);
         var pool = pct >= 100 ? META.p100 : pct >= 75 ? META.p75 : pct >= 50 ? META.p50 : pct >= 25 ? META.p25 : META.p0;
         var frase = pool[(Math.floor(Date.now() / 864e5) + pool.length * 7) % pool.length].replace('{falta}', soles2(m.falta));
         cls += pct >= 100 ? ' lograda' : '';
         var puedeOpc = m.opciones.length && !m.terminada && m.dr > 0;
-        html = '<div class="meta-ico">' + (pct >= 100 ? '🏆' : '🎯') + '</div><div class="meta-cuerpo"><div class="meta-tit">' + titulo + '</div>' +
+        html = '<div class="meta-ico">' + (pct >= 100 ? '' : '') + '</div><div class="meta-cuerpo"><div class="meta-tit">' + titulo + '</div>' +
           '<div class="meta-num">' + soles2(m.acc) + ' <span style="opacity:.6;font-weight:800">de ' + soles2(m.val) + ' netos</span><span class="meta-pct">' + pct + '%</span></div>' +
           '<div class="meta-barra"><i style="width:' + Math.max(2, pct) + '%"></i></div><div class="meta-frase">' + frase + '</div></div>' +
-          '<button type="button" class="btn mini" data-meta="1">✏️ Cambiar</button>' +
+          '<button type="button" class="btn mini" data-meta="1">Cambiar</button>' +
           '<div class="meta-stats">' +
             tile('Te falta', soles2(m.falta), m.horasTotal !== null && !m.terminada ? '≈ ' + durTxt(m.horasTotal) + ' de horas extra en total' : '') +
             tile('Días hábiles que quedan', m.terminada ? '0' : String(m.dr), m.terminada ? 'la temporada terminó' : 'lun–sáb, hasta el ' + fechaBonita(t.fin)) +
-            tile('Para llegar necesitas', m.falta <= 0 ? '¡Cumplida!' : (m.porDia === null ? '—' : '≈ ' + durTxt(m.porDia) + ' por día'), m.falta <= 0 ? '' : 'de horas extra, todos los días hábiles', true) +
+            tile('Para llegar necesitas', m.falta <= 0 ? 'Cumplida' : (m.porDia === null ? '—' : '≈ ' + durTxt(m.porDia) + ' por día'), m.falta <= 0 ? '' : 'de horas extra, todos los días hábiles', true) +
             (m.tf ? tile('Cada hora extra te deja', soles2(m.tf.n25), '1.ª y 2.ª hora del día · desde la 3.ª: ' + soles2(m.tf.n35) + ' (netos)') : '') +
             tile('Tu ritmo actual', m.prom ? durTxt(m.prom) + ' por día' : '—', m.prom ? 'en los días que registraste' : 'aún sin registros') +
             tile('Si sigues así', m.prom ? soles2(m.proy) : '—', m.prom ? Math.round(m.proyPct) + '% de tu meta al cierre' : '') +
           '</div>' +
           (puedeOpc ? '<div class="meta-opc"><b>Opciones para llegar:</b>' + m.opciones.map(function(o){
-            return '<span class="' + (o.ok ? 'ok' : 'no') + '">' + o.h + ' h por día → ' + o.dias + ' día' + (o.dias === 1 ? '' : 's') + (o.ok ? ' ✅' : ' ❌') + '</span>';
-          }).join('') + '<small>✅ alcanza dentro de los ' + m.dr + ' días hábiles que quedan · ❌ no alcanza</small></div>' : '') +
+            return '<span class="' + (o.ok ? 'ok' : 'no') + '">' + o.h + ' h por día → ' + o.dias + ' día' + (o.dias === 1 ? '' : 's') + (o.ok ? ' · alcanza' : ' · no alcanza') + '</span>';
+          }).join('') + '<small>«Alcanza» indica que se logra dentro de los ' + m.dr + ' días hábiles que quedan.</small></div>' : '') +
           '<div class="meta-consejo">' + consejo(m) + '</div>';
         // celebración (una sola vez por temporada) cuando llegas al 100%
         var clv = 'sise_meta_ok_' + sesion.clave + '_' + idTemp(t), ya = null;
         try { ya = localStorage.getItem(clv); } catch(e){}
         if (pct >= 100 && regsListos && !ya) {
           try { localStorage.setItem(clv, '1'); } catch(e){}
-          mostrarToast({em:'🏆', titulo:'¡Meta de la temporada cumplida!', texto: fr(META.p100), tipo:'sube', grande:true});
+          mostrarToast({em:'', titulo:'Meta de la temporada cumplida', texto: fr(META.p100), tipo:'sube'});
           S.logro(); if (window.SISE_FX) SISE_FX.lluvia(30);
         }
       }
@@ -3619,7 +3265,7 @@ ponerBanner();
     if (!sesion || !t) return;
     var pf = preferencias[sesion.clave] || {}, propia = pf.metaTemp === idTemp(t) && +pf.metaValor > 0, b = baseTemp(t);
     var ov = document.createElement('div'); ov.className = 'avisopop-ov';
-    ov.innerHTML = '<div class="avisopop" style="text-align:left"><div style="text-align:center"><div class="ap-em">🎯</div></div>' +
+    ov.innerHTML = '<div class="avisopop" style="text-align:left"><div style="text-align:center"><div class="ap-em"></div></div>' +
       '<h3 style="text-align:center">Mi meta de la temporada</h3>' +
       '<p style="text-align:center">Matrícula del ' + fechaBonita(t.inicio) + ' al ' + fechaBonita(t.fin) + '. Elige cuánto quieres juntar en soles netos y te diré cuántas horas extra y cuántos días necesitas.</p>' +
       '<div class="aviso i" style="margin-bottom:14px">' + (b.nd
@@ -3675,7 +3321,7 @@ ponerBanner();
     var mf = maxFechaActual();
     return !hist.some(function(h){ return (h.maxFecha || '') >= mf; });
   }
-  function medalla(i){ return ['🥇', '🥈', '🥉'][i] || (i + 1); }
+  function medalla(i){ return (i + 1) + '.º'; }
 
   function cuerpoHist(){
     if (histVista) {
@@ -3684,19 +3330,19 @@ ponerBanner();
       var rs = resumenTemp(h);
       var filas = rs.lista.map(function(m, i){
         return '<tr><td>' + medalla(i) + '</td><td>' + esc(m.nombre) + '</td><td class="num">' + m.dias + '</td><td class="num">' + hm(m.horas) + ' h</td>' +
-          '<td class="num">' + (puedeVerMonto(m.clave) ? soles(m.neto) : '🔒') + '</td>' +
-          '<td><button type="button" class="btn mini hist-xl" data-h="' + esc(h.id) + '" data-c="' + esc(m.clave) + '">⬇ Excel</button></td></tr>';
+          '<td class="num">' + (puedeVerMonto(m.clave) ? soles(m.neto) : 'Privado') + '</td>' +
+          '<td><button type="button" class="btn mini hist-xl" data-h="' + esc(h.id) + '" data-c="' + esc(m.clave) + '">Excel</button></td></tr>';
       }).join('');
       return '<div class="hist-volver"><button type="button" class="btn mini" id="histVolver">← Volver</button><h3>' + esc(h.nombre) + '</h3></div>' +
-        '<div class="hist-chips" style="margin:12px 0 16px"><span>📅 ' + fechaBonita(h.inicio) + ' → ' + fechaBonita(h.fin) + '</span><span>👥 ' + rs.lista.length + ' asesores</span><span>⏱️ ' + hm(rs.total) + ' h en total</span><span>🗂️ ' + (h.regs || []).length + ' registros</span></div>' +
+        '<div class="hist-chips" style="margin:12px 0 16px"><span>' + fechaBonita(h.inicio) + ' → ' + fechaBonita(h.fin) + '</span><span>' + rs.lista.length + ' asesores</span><span>' + hm(rs.total) + ' h en total</span><span>' + (h.regs || []).length + ' registros</span></div>' +
         '<div class="hist-tabla-w"><table class="hist-tabla"><thead><tr><th>#</th><th>Asesor</th><th class="num">Días</th><th class="num">Horas</th><th class="num">Neto</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div>';
     }
-    if (!hist.length) return '<div class="hist-vacio"><span>📭</span>Todavía no hay temporadas archivadas.<br>Cuando termine una matrícula, el admin la guarda aquí.</div>';
+    if (!hist.length) return '<div class="hist-vacio"><span></span>Todavía no hay temporadas archivadas.<br>Cuando termine una matrícula, el admin la guarda aquí.</div>';
     return hist.map(function(h){
       var rs = resumenTemp(h), top = rs.lista.slice(0, 3).map(function(m, i){ return medalla(i) + ' ' + esc(m.nombre); }).join(' · ');
-      return '<div class="hist-item" data-h="' + esc(h.id) + '"><div class="hist-ico">📚</div><div class="hist-cuerpo"><b>' + esc(h.nombre) + '</b>' +
+      return '<div class="hist-item" data-h="' + esc(h.id) + '"><div class="hist-ico"></div><div class="hist-cuerpo"><b>' + esc(h.nombre) + '</b>' +
         '<small>' + fechaBonita(h.inicio) + ' → ' + fechaBonita(h.fin) + '</small>' +
-        '<div class="hist-chips"><span>👥 ' + rs.lista.length + ' asesores</span><span>⏱️ ' + hm(rs.total) + ' h</span><span>🗂️ ' + (h.regs || []).length + ' registros</span></div>' +
+        '<div class="hist-chips"><span>' + rs.lista.length + ' asesores</span><span>' + hm(rs.total) + ' h</span><span>' + (h.regs || []).length + ' registros</span></div>' +
         (top ? '<div class="hist-podio">' + top + '</div>' : '') + '</div></div>';
     }).join('');
   }
@@ -3706,7 +3352,7 @@ ponerBanner();
     histVista = null;
     var ov = document.createElement('div'); ov.className = 'noticias-ov';
     ov.innerHTML = '<aside class="noticias ancho" role="dialog" aria-label="Historial de temporadas"><div class="not-head">' +
-      '<div style="flex:1"><h2>📚 Historial de temporadas</h2><small>Consulta matrículas anteriores</small></div>' +
+      '<div style="flex:1"><h2>Historial de temporadas</h2><small>Consulta matrículas anteriores</small></div>' +
       '<button type="button" class="not-x" aria-label="Cerrar">✕</button></div><div class="not-lista"></div></aside>';
     document.body.appendChild(ov); histOv = ov;
     function cerrar(){ ov.remove(); histOv = null; document.removeEventListener('keydown', tecla); }
@@ -3728,21 +3374,21 @@ ponerBanner();
     ov.querySelector('.not-x').onclick = cerrar;
     pintarHistPanel();
   }
-  // botón "📚 Historial" junto a "Modo admin"
+  // botón "Historial" junto a "Modo admin"
   var ba = $('btnAdmin');
   if (ba) {
     var bh = document.createElement('button');
-    bh.id = 'btnHistorial'; bh.type = 'button'; bh.className = 'btn gris'; bh.style.cssText = ba.style.cssText; bh.textContent = '📚 Historial';
+    bh.id = 'btnHistorial'; bh.type = 'button'; bh.className = 'btn gris'; bh.style.cssText = ba.style.cssText; bh.textContent = 'Historial';
     ba.parentNode.insertBefore(bh, ba); bh.onclick = abrirHistorial;
   }
 
   function pintarHistAdmin(){
     var av = $('histAviso'), ls = $('histAdminLista'); if (!av || !ls) return;
     av.innerHTML = hayNoArchivado()
-      ? '<div class="aviso w" style="margin-top:12px">⚠️ Hay <b>' + registros.length + ' registros</b> (hasta el ' + fechaBonita(maxFechaActual()) + ') que todavía no están archivados. Archívalos antes de borrar o de empezar una nueva temporada.</div>'
+      ? '<div class="aviso w" style="margin-top:12px">Hay <b>' + registros.length + ' registros</b> (hasta el ' + fechaBonita(maxFechaActual()) + ') que todavía no están archivados. Archívalos antes de borrar o de empezar una nueva temporada.</div>'
       : '';
     ls.innerHTML = hist.length ? '<p style="margin:14px 0 0"><b>Temporadas archivadas</b></p>' + hist.map(function(h){
-      return '<div class="av-item"><span style="font-size:1.6rem">📚</span><div style="flex:1;min-width:0"><b>' + esc(h.nombre) + '</b>' +
+      return '<div class="av-item"><span style="font-size:1.6rem"></span><div style="flex:1;min-width:0"><b>' + esc(h.nombre) + '</b>' +
         '<small>' + fechaBonita(h.inicio) + ' → ' + fechaBonita(h.fin) + ' · ' + (h.nRegistros || 0) + ' registros</small></div>' +
         '<button type="button" class="btn x mini" data-delhist="' + esc(h.id) + '">Quitar</button></div>';
     }).join('') : '';
@@ -3764,7 +3410,7 @@ ponerBanner();
     for (var i = 0; i < ids.length; i += 400) (function(sl){
       p = p.then(function(){ var l = db.batch(); sl.forEach(function(id){ l.delete(coleccion.doc(id)); }); return l.commit(); });
     })(ids.slice(i, i + 400));
-    return p.then(function(){ alert('Listo: los registros fueron borrados. La copia sigue en 📚 Historial.'); })
+    return p.then(function(){ alert('Listo: los registros fueron borrados. La copia sigue en Historial.'); })
             .catch(function(e){ alert('No se pudo borrar: ' + e.message); });
   }
   $('histArchivar').onclick = function(){
@@ -3780,7 +3426,7 @@ ponerBanner();
     db.collection('config').doc('hist_' + Date.now()).set({tipo: 'historial', nombre: nombre, inicio: ini, fin: fin, maxFecha: fin, ts: Date.now(), nRegistros: copia.length, regs: copia})
       .then(function(){
         b.disabled = false; $('histNombre').value = '';
-        if (confirm('✅ Temporada archivada en 📚 Historial.\n\n¿Quieres BORRAR ahora los ' + registros.length + ' registros actuales para empezar la siguiente temporada de cero?\n\n(La copia guardada no se borra.)')) borrarTodos();
+        if (confirm('Temporada archivada en Historial.\n\n¿Quieres BORRAR ahora los ' + registros.length + ' registros actuales para empezar la siguiente temporada de cero?\n\n(La copia guardada no se borra.)')) borrarTodos();
       })
       .catch(function(e){ b.disabled = false; alert('No se pudo archivar: ' + e.message); });
   };
@@ -3793,7 +3439,7 @@ ponerBanner();
   ['adminLimpiarMes', 'guardarTemporada'].forEach(function(id){
     var el = $(id), orig = el.onclick;
     el.onclick = function(){
-      if (hayNoArchivado() && !confirm('⚠️ Hay ' + registros.length + ' registros de la temporada actual que NO están archivados.\n\nSi continúas y luego borras datos, se perderían para siempre.\n\nAceptar = continuar sin archivar · Cancelar = volver y archivar primero')) return;
+      if (hayNoArchivado() && !confirm('Hay ' + registros.length + ' registros de la temporada actual que NO están archivados.\n\nSi continúas y luego borras datos, se perderían para siempre.\n\nAceptar = continuar sin archivar · Cancelar = volver y archivar primero')) return;
       return orig.apply(this, arguments);
     };
   });
@@ -3982,14 +3628,14 @@ ponerBanner();
   var acc = document.querySelector('.hdr-acciones'), nb = $b('btnNoticias');
   if (acc) acc.insertBefore(btn, nb || acc.firstChild); else document.querySelector('header').appendChild(btn);
   function pendientes(){ return datos ? datos.tareas.filter(activa).length : 0; }
-  function pintarBoton(){ var n = pendientes(); btn.innerHTML = '📝 Bitácora' + (n ? '<span class="nb">' + (n > 99 ? '99+' : n) + '</span>' : ''); }
+  function pintarBoton(){ var n = pendientes(); btn.innerHTML = 'Bitácora' + (n ? '<span class="nb">' + (n > 99 ? '99+' : n) + '</span>' : ''); }
 
   /* ---------- panel ---------- */
   function abrir(){
     if (ov) return;
     cerrarResumen();
     ov = document.createElement('div'); ov.className = 'noticias-ov';
-    ov.innerHTML = '<aside class="noticias ancho" role="dialog" aria-label="Bitácora"><div class="not-head"><div style="flex:1"><h2>📝 Mi bitácora</h2><small>Tus pendientes, ordenados solos por prioridad</small></div><button type="button" class="btn mini gris" id="btEq" style="display:none;margin-right:6px">👥 Equipo</button><button type="button" class="not-x" aria-label="Cerrar">✕</button></div><div class="bt-cuerpo" id="btCuerpo"></div></aside>';
+    ov.innerHTML = '<aside class="noticias ancho" role="dialog" aria-label="Bitácora"><div class="not-head"><div style="flex:1"><h2>Mi bitácora</h2><small>Tus pendientes, ordenados solos por prioridad</small></div><button type="button" class="btn mini gris" id="btEq" style="display:none;margin-right:6px">Equipo</button><button type="button" class="not-x" aria-label="Cerrar">✕</button></div><div class="bt-cuerpo" id="btCuerpo"></div></aside>';
     document.body.appendChild(ov);
     function cerrar(){ ov.remove(); ov = null; editId = null; document.removeEventListener('keydown', tecla); }
     function tecla(e){ if (e.key === 'Escape' && !eqOv) cerrar(); }
@@ -4011,7 +3657,7 @@ ponerBanner();
   function abrirEquipo(){
     if (eqOv || !window.db) return;
     eqOv = document.createElement('div'); eqOv.className = 'noticias-ov';
-    eqOv.innerHTML = '<aside class="noticias ancho" role="dialog" aria-label="Panel de equipo"><div class="not-head"><div style="flex:1"><h2>👥 Panel de equipo</h2><small>Pendientes de los asesores que decidieron compartirlos</small></div><button type="button" class="not-x" aria-label="Cerrar">✕</button></div><div class="bt-cuerpo"><div class="bt-caja" id="btEqC"><div class="bt-vacio">Cargando…</div></div></div></aside>';
+    eqOv.innerHTML = '<aside class="noticias ancho" role="dialog" aria-label="Panel de equipo"><div class="not-head"><div style="flex:1"><h2>Panel de equipo</h2><small>Pendientes de los asesores que decidieron compartirlos</small></div><button type="button" class="not-x" aria-label="Cerrar">✕</button></div><div class="bt-cuerpo"><div class="bt-caja" id="btEqC"><div class="bt-vacio">Cargando…</div></div></div></aside>';
     document.body.appendChild(eqOv);
     function cerrar(){ if (eqUnsub) { try { eqUnsub(); } catch(x){} eqUnsub = null; } eqOv.remove(); eqOv = null; document.removeEventListener('keydown', tecla); }
     function tecla(e){ if (e.key === 'Escape') cerrar(); }
@@ -4222,5 +3868,75 @@ ponerBanner();
 })();
 </script>
 
+
+<style id="formal-final">
+/* ===== ESTILO FORMAL · componentes agregados (temporada, noticias, meta, historial, bitácora) ===== */
+.hdr-acciones{padding-top:12px!important}
+#btnTema,#btnNoticias,#btnSonido,#btnBitacora{background:transparent!important;color:#E6E8EC!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:6px!important;box-shadow:none!important;font-weight:500!important;font-size:.8rem!important;padding:6px 12px!important;transform:none!important}
+#btnTema:hover,#btnNoticias:hover,#btnSonido:hover,#btnBitacora:hover{background:rgba(255,255,255,.08)!important;filter:none!important}
+.nb{background:var(--rojo)!important;color:#fff!important;border-radius:9px!important;font-weight:600!important}
+
+.temporada-banner{background:var(--crema)!important;color:var(--tinta)!important;border:1px solid var(--linea)!important;border-left:3px solid var(--rojo)!important;border-radius:8px!important;box-shadow:none!important;padding:18px 22px!important}
+.temporada-banner::after,.tb-deco,.tb-icono,.tb-marca{display:none!important}
+.tb-sup{font-size:.72rem!important;color:var(--gris)!important;text-shadow:none!important;font-weight:600!important;letter-spacing:.06em!important}
+.tb-titulo{font-size:1.3rem!important;font-weight:600!important;text-shadow:none!important;color:var(--tinta)!important;margin:2px 0 8px!important}
+.tb-fechas span{background:var(--papel-os)!important;color:var(--tinta)!important;border-radius:4px!important;font-size:.85rem!important;padding:4px 10px!important}
+.tb-fechas .tb-flecha{background:none!important;color:var(--gris)!important}
+.tb-chip{background:var(--papel-os)!important;box-shadow:none!important;border:1px solid var(--linea)!important;border-radius:6px!important;color:var(--tinta)!important;padding:10px 16px!important}
+.tb-chip b{font-size:1.02rem!important}
+.tb-chip.en-curso b{color:var(--rojo)!important}.tb-chip.fin b{color:var(--teal)!important}.tb-chip.antes b{color:var(--azul)!important}
+.tb-chip small{color:var(--gris)!important}
+.tb-pista{margin-top:16px!important}
+.tb-barra{height:8px!important;background:var(--linea)!important;box-shadow:none!important;border-radius:4px!important}
+#temporadaBarraFill{background:var(--rojo)!important;box-shadow:none!important;border-radius:4px!important;min-width:8px!important}
+.tb-etiquetas{text-shadow:none!important;color:var(--gris)!important;font-size:.8rem!important}
+
+.avisopop-ov,.noticias-ov{backdrop-filter:none!important;background:rgba(17,20,26,.55)!important}
+.avisopop{border-radius:10px!important;border:1px solid var(--linea)!important;box-shadow:0 20px 50px rgba(0,0,0,.3)!important;background:var(--crema)!important}
+.avisopop .ap-em{display:none!important}
+.avisopop .ap-tipo{border-radius:4px!important;font-weight:600!important;font-size:.72rem!important}
+.ap-t-mejora{background:var(--azul)!important}.ap-t-aviso{background:var(--morado)!important}.ap-t-importante{background:var(--ambar)!important}.ap-t-felicitacion{background:var(--teal)!important}
+.avisopop h3{font-size:1.25rem!important}
+.av-item{border:1px solid var(--linea)!important;border-radius:6px!important}
+
+.noticias{border-left:1px solid var(--linea)!important;box-shadow:-12px 0 30px rgba(0,0,0,.25)!important}
+.not-head{background:#1F2430!important;box-shadow:none!important;border-bottom:3px solid var(--rojo)!important}
+.not-head h2{font-size:1.15rem!important}
+.not-x{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:none!important;border-radius:6px!important;width:32px!important;height:32px!important}
+.not-item,.hist-item,.meta-card,.bt-caja,.bt-det,.bt-res,.hist-tabla-w{border:1px solid var(--linea)!important;border-radius:8px!important;box-shadow:none!important;transform:none!important}
+.not-item.nuevo{border-left:3px solid var(--rojo)!important}
+.hist-item:hover{border-color:#9AA1AD!important}
+.not-em,.hist-ico,.meta-ico,.not-vacio span,.hist-vacio span{display:none!important}
+.not-chip,.not-nuevo{border-radius:4px!important;font-weight:600!important}
+.not-nuevo{background:var(--rojo)!important;color:#fff!important}
+.not-item h3,.hist-cuerpo b,.hist-volver h3,.meta-num{font-weight:600!important}
+.hist-chips span,.meta-opc span,.bt-meta span,.bt-chip{border-radius:4px!important}
+
+.meta-card.lograda{border-color:var(--teal)!important;background:var(--crema)!important}
+.meta-tit{font-weight:600!important;letter-spacing:.04em!important}
+.meta-pct{background:var(--papel-os)!important;color:var(--tinta)!important;border-radius:4px!important;font-weight:600!important}
+.meta-barra{height:8px!important;border-radius:4px!important}
+.meta-barra i{background:var(--rojo)!important;box-shadow:none!important;border-radius:4px!important}
+.meta-barra i::after{display:none!important}
+.meta-stat{border:1px solid var(--linea)!important;border-radius:6px!important}
+.meta-stat b{font-weight:600!important}
+.meta-stat.clave{background:#1F2430!important;border-color:#1F2430!important}
+.meta-opc span.ok{border-color:var(--teal)!important;background:transparent!important}
+.meta-consejo{border:1px solid var(--linea)!important;border-left:3px solid var(--ambar)!important;border-radius:6px!important;background:var(--papel-os)!important}
+.racha-chip{background:var(--papel-os)!important;color:var(--gris-os)!important;border:1px solid var(--linea);border-radius:4px!important;font-weight:500!important}
+
+.bt-t{border-width:1px 1px 1px 4px!important;border-radius:6px!important}
+.bt-t input[type=checkbox]{accent-color:var(--rojo)!important}
+.bt-chip.on{background:var(--tinta)!important;border-color:var(--tinta)!important;color:var(--crema)!important}
+.bt-meta{text-transform:none!important;letter-spacing:0!important}
+.bt-meta span{font-weight:500!important}
+.bt-meta .ve{background:var(--rojo)!important;color:#fff!important}.bt-meta .ho{background:var(--ambar)!important;color:#fff!important}
+.bt-gh{text-transform:none!important;font-weight:600!important;letter-spacing:0!important}
+.bt-gh *{font-weight:600}
+.bt-cfg h4{text-transform:none!important;letter-spacing:0!important}
+.bt-eq-f.t,.bt-eq-f.t *,.bt-det>summary{font-weight:600!important}
+.bt-eq-f .r,.bt-res .v{color:var(--rojo)!important}
+.bt-cr button{border:1px solid var(--linea)!important;border-radius:6px!important}
+</style>
 </body>
 </html>
