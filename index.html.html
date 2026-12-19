@@ -673,7 +673,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(127,167,209,.2
 .duo-toast{box-shadow:0 10px 30px rgba(0,0,0,.5)!important}
 .login-overlay{background:rgba(0,0,0,.65)!important}
 </style>
-<script>try{if(localStorage.getItem('sise_tema')==='claro')document.getElementById('duo-oscuro').disabled=true}catch(e){}</script>
+<script>/* modo claro por defecto: el oscuro solo si la persona lo eligió */(function(){var o=false;try{o=localStorage.getItem('sise_tema')==='oscuro'}catch(e){}if(!o)document.getElementById('duo-oscuro').disabled=true})();</script>
 <style id="duo-extra">
 /* ===== BANNER DE TEMPORADA (wow) ===== */
 .temporada-banner{position:relative;overflow:hidden;margin:0 0 26px;padding:24px 28px 22px;border-radius:30px;color:#fff;
@@ -2832,8 +2832,8 @@ ponerBanner();
   document.querySelector('header').appendChild(acc);
 
   /* ---------- tema ---------- */
-  var tema = 'oscuro';
-  try { if (localStorage.getItem('sise_tema') === 'claro') tema = 'claro'; } catch(e){}
+  var tema = 'claro';   // modo claro por defecto
+  try { if (localStorage.getItem('sise_tema') === 'oscuro') tema = 'oscuro'; } catch(e){}
   function aplicarTema(){
     var s = document.getElementById('duo-oscuro');
     if (s) { s.disabled = (tema === 'claro'); if (s.sheet) s.sheet.disabled = (tema === 'claro'); }
