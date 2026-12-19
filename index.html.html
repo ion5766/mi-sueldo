@@ -354,6 +354,20 @@ tr:hover .tag{transform:translateY(-1px)}
 .tag.am{background:var(--ambar);color:var(--tinta-mas)}
 .tag.pm{background:var(--azul);color:#fff}
 .tag.front{background:var(--teal);color:#fff}
+.tag.otro{background:var(--morado);color:#fff}
+.otro-panel{margin:0 0 16px;padding:14px;border:2px dashed var(--morado);border-radius:16px}
+.otro-panel h4{margin:0 0 4px;font-size:.95rem}
+.otro-panel .otro-ayuda{font-size:.78rem;opacity:.75;margin:0 0 10px}
+.otro-fila{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 8px;align-items:center;padding:8px 0;border-top:1px solid rgba(128,128,128,.25)}
+.otro-fila.cab{font-size:.68rem;font-weight:800;text-transform:uppercase;opacity:.7;border-top:0;padding:0 0 2px}
+.otro-top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+.otro-fila input[type=time],.otro-fila select{width:100%;min-width:0;padding-left:8px;padding-right:6px}
+.otro-trab{display:flex;align-items:center;gap:6px;font-size:.8rem;cursor:pointer;font-weight:700}
+.otro-trab input{width:18px;height:18px;margin:0}
+.otro-fila.libre input[type=time],.otro-fila.libre select{display:none}
+.otro-fila.libre .otro-top{opacity:.6}
+.otro-acciones{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.otro-resumen{font-size:.8rem;font-weight:800}
 .tag.t25{background:var(--teal);color:#fff}
 .tag.t35{background:var(--azul);color:#fff}
 .tag.dsc{background:var(--morado);color:#fff}
@@ -587,6 +601,7 @@ tbody tr.lider td{background:#FFF4CC!important}
 .tag.am{background:#FFF4CC!important;color:#9A6B00!important}
 .tag.pm{background:#DDF4FF!important;color:#0B5F8A!important}
 .tag.front{background:#DFF7EC!important;color:#0E7A4E!important}
+.tag.otro{background:#EFE6FF!important;color:#5B2DB8!important}
 .rojo{color:#B4002F!important}
 
 /* login */
@@ -700,6 +715,7 @@ tbody tr.total td{background:#26211F!important}
 .tag.am{background:rgba(255,200,0,.18)!important;color:#FFD04A!important}
 .tag.pm{background:rgba(28,176,246,.18)!important;color:#7FD0FB!important}
 .tag.front{background:rgba(46,204,140,.18)!important;color:#7FE3B8!important}
+.tag.otro{background:rgba(160,120,255,.2)!important;color:#C9B2FF!important}
 .vacio{color:#A39A90}
 
 /* banner y avisos animados */
@@ -978,8 +994,21 @@ tbody tr:hover .pos{transform:scale(1.18) rotate(-8deg)}
             <option value="pm">Tarde</option>
             <option value="am">Mañana</option>
             <option value="front">Front</option>
+            <option value="otro">No es mi horario (configurar otro)</option>
           </select>
         </div>
+      </div>
+
+      <div class="otro-panel" id="otroPanel" style="display:none">
+        <h4>Configura tu horario</h4>
+        <p class="otro-ayuda">Marca los días que trabajas y pon tu hora de entrada, salida y refrigerio. Se guarda solo en tu usuario; los días sin marcar cuentan como descanso.</p>
+        <div class="otro-fila cab"><span>Entrada</span><span>Salida</span><span>Refrigerio</span></div>
+        <div id="otroDias"></div>
+        <div class="otro-acciones">
+          <button type="button" class="btn mini" id="otroCopiar">Copiar el lunes a martes–viernes</button>
+          <span class="otro-resumen" id="otroResumen"></span>
+        </div>
+        <div class="aviso w" id="otroError" style="display:none;margin:10px 0 0"></div>
       </div>
 
       <div class="fila">
@@ -1172,6 +1201,7 @@ tbody tr:hover .pos{transform:scale(1.18) rotate(-8deg)}
       en ambos turnos. La semana suma <b>48 horas efectivas</b> (8.5 × 5 + 5.5), el tope legal.<br><br>
       <b>Front:</b> de lunes a sábado de 09:00 a 18:00, con 1 hora de refrigerio todos esos días
       (8 h × 6 = <b>48 horas efectivas</b>). El domingo es su descanso: si lo trabaja, se calcula como día de descanso trabajado.<br><br>
+      <b>¿No es tu horario?</b> En «Turno» elige «No es mi horario» y configura tus días, horas y refrigerio. Las horas extra se calculan con ese horario.<br><br>
       <b>Domingos rotativos:</b> el contact atiende de lunes a domingo. Quien trabaja un domingo descansa el sábado de esa semana. Si trabajas en tu día de descanso, marca «Trabajé en mi día de descanso» al registrar.
     </div>
   </div>
@@ -1229,6 +1259,7 @@ tbody tr:hover .pos{transform:scale(1.18) rotate(-8deg)}
           <option value="pm" selected>Tarde</option>
           <option value="am">Mañana</option>
           <option value="front">Front</option>
+          <option value="otro">No es mi horario (lo configuro después)</option>
         </select>
       </div>
       <div class="aviso w" id="perfilMsg" style="display:none"></div>
@@ -1338,7 +1369,40 @@ var JORNADAS = {
           6:LS_FRONT,
           0:DOM_FRONT}
 };
-var NOMBRE_TURNO = {am:'Mañana', pm:'Tarde', front:'Front'};
+var NOMBRE_TURNO = {am:'Mañana', pm:'Tarde', front:'Front', otro:'Otro horario'};
+
+/* ============================================================
+   OTRO HORARIO — para quien no tiene ninguno de los turnos fijos.
+   Cada asesor configura su semana (días, entrada, salida y
+   refrigerio). Se guarda en el navegador y en su perfil.
+   ============================================================ */
+var HORARIO_OTRO_DEF = {
+  1:{t:true, ini:'09:00', fin:'18:00', brk:60}, 2:{t:true, ini:'09:00', fin:'18:00', brk:60},
+  3:{t:true, ini:'09:00', fin:'18:00', brk:60}, 4:{t:true, ini:'09:00', fin:'18:00', brk:60},
+  5:{t:true, ini:'09:00', fin:'18:00', brk:60}, 6:{t:true, ini:'09:00', fin:'13:00', brk:0},
+  0:{t:false, ini:'09:00', fin:'13:00', brk:0}
+};
+var horarioOtro = JSON.parse(JSON.stringify(HORARIO_OTRO_DEF));
+
+function horaValida(t){ return /^\d{1,2}:\d{2}$/.test(t || ''); }
+
+// arma JORNADAS.otro a partir de la configuración; un día sin marcar es descanso
+function armarJornadaOtro(){
+  var ref = null, k, o = {};
+  for (k = 1; k <= 6 && !ref; k++) if (horarioOtro[k] && horarioOtro[k].t) ref = horarioOtro[k];
+  if (!ref && horarioOtro[0] && horarioOtro[0].t) ref = horarioOtro[0];
+  if (!ref) ref = HORARIO_OTRO_DEF[1];
+  for (k = 0; k <= 6; k++) {
+    var h = horarioOtro[k] || HORARIO_OTRO_DEF[k];
+    var ok = horaValida(h.ini) && horaValida(h.fin) && aMin(h.fin) > aMin(h.ini);
+    o[k] = h.t && ok
+      ? {ini:h.ini, fin:h.fin, brk:+h.brk || 0}
+      : {ini:ref.ini, fin:ref.fin, brk:+ref.brk || 0, libre:true};
+  }
+  JORNADAS.otro = o;
+}
+armarJornadaOtro();
+
 
 var DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 
@@ -1558,6 +1622,8 @@ function aplicarPerfilCampos(perfil){
   if (perfil.sueldo) $('sueldo').value = perfil.sueldo;
   if (perfil.afp) $('afp').value = perfil.afp;
   if (perfil.turnoHabitual) $('turno').value = perfil.turnoHabitual;
+  if (perfil.horarioPersonal) cargarHorarioOtro(perfil.horarioPersonal, true);
+  mostrarPanelOtro();
   previa();
 }
 
@@ -1860,7 +1926,7 @@ function trabajoDomingoDespues(iso){
 function calcular(d){
   var w = dow(d.fecha);
   var j = JORNADAS[d.turno][w];
-  if (j.libre) d.ddesc = true;                 // Front: el domingo es su día de descanso
+  if (j.libre) d.ddesc = true;                 // día libre de su horario (domingo en Front, o el que configure)
   var descanso = !!d.ddesc || !!d.feriado;     // tu día de descanso o un feriado trabajado
   var rest100  = descanso && !d.sust;          // sin descanso sustitutorio → sobretasa 100%
 
@@ -1870,15 +1936,17 @@ function calcular(d){
   var r = {dia:DIAS[w], w:w, jor:j, descanso:descanso,
            h25:0, h35:0, hDesc:0, antes:0, despues:0, refri:0, avisos:[]};
 
-  if (j.libre) r.avisos.push('📅 El turno Front no trabaja los domingos: se toma como día de descanso trabajado.');
+  if (j.libre) r.avisos.push(d.turno === 'front'
+    ? '📅 El turno Front no trabaja los domingos: se toma como día de descanso trabajado.'
+    : '📅 En tu horario configurado este día es descanso: se toma como día de descanso trabajado.');
   if (rest100) {
     // Día de descanso o feriado trabajado sin compensación: todo el tiempo va al 100%.
     r.hDesc = (fin - ini) / 60;
     r.avisos.push('Sin descanso sustitutorio: pago del día + sobretasa 100% (D.Leg. 713).');
   } else {
     if (descanso) r.avisos.push('Con descanso sustitutorio: se compensa con otro día libre, sin sobretasa. Solo lo que esté fuera de tu horario cuenta como sobretiempo.');
-    if (w === 0 && !descanso && d.turno !== 'front') r.avisos.push('📅 Domingo rotativo: al trabajar este domingo, tu descanso de la semana es el sábado.');
-    if (w === 6 && !descanso && d.turno !== 'front' && sesion && trabajoDomingoDespues(d.fecha))
+    if (w === 0 && !descanso && (d.turno === 'am' || d.turno === 'pm')) r.avisos.push('📅 Domingo rotativo: al trabajar este domingo, tu descanso de la semana es el sábado.');
+    if (w === 6 && !descanso && (d.turno === 'am' || d.turno === 'pm') && sesion && trabajoDomingoDespues(d.fecha))
       r.avisos.push('📅 Ya registraste el domingo de este fin de semana, así que este sábado es tu descanso. Si trabajaste, marca «Trabajé en mi día de descanso».');
     r.antes   = Math.max(0, aMin(j.ini) - ini);
     r.despues = Math.max(0, fin - aMin(j.fin));
@@ -1934,6 +2002,7 @@ function leer(){
    ============================================================ */
 function renderCalculo(d, opts){
   opts = opts || {};
+  if ($('otroPanel')) $('otroPanel').style.display = $('turno').value === 'otro' ? '' : 'none';
   var box = $('res');
 
   if (!d) {
@@ -1944,7 +2013,9 @@ function renderCalculo(d, opts){
 
   var j = JORNADAS[d.turno][dow(d.fecha)];
   $('horario').value = j.libre
-    ? DIAS[dow(d.fecha)] + ' · día de descanso (Front trabaja de lunes a sábado, 09:00 a 18:00)'
+    ? DIAS[dow(d.fecha)] + (d.turno === 'front'
+        ? ' · día de descanso (Front trabaja de lunes a sábado, 09:00 a 18:00)'
+        : ' · día de descanso en tu horario configurado')
     : DIAS[dow(d.fecha)] + ' · ' + j.ini + ' a ' + j.fin +
       (j.brk ? ' (refrigerio ' + j.brk + ' min)' : ' (sin refrigerio)');
 
@@ -2531,12 +2602,115 @@ document.addEventListener('click', function(e){
 /* ============================================================
    ARRANQUE
    ============================================================ */
+/* ---------- panel «No es mi horario» ---------- */
+function claveHorarioOtro(){ return 'sise_horario_otro' + (sesion ? '_' + sesion.clave : ''); }
+
+function cargarHorarioOtro(h, guardarLocal){
+  if (!h || typeof h !== 'object') return;
+  for (var k = 0; k <= 6; k++) {
+    var x = h[k] || h[String(k)];
+    if (x) horarioOtro[k] = {t:!!x.t, ini:horaValida(x.ini) ? x.ini : HORARIO_OTRO_DEF[k].ini,
+                             fin:horaValida(x.fin) ? x.fin : HORARIO_OTRO_DEF[k].fin, brk:+x.brk || 0};
+  }
+  armarJornadaOtro();
+  pintarPanelOtro();
+  if (guardarLocal) { try { localStorage.setItem(claveHorarioOtro(), JSON.stringify(horarioOtro)); } catch(e){} }
+}
+
+function leerHorarioLocal(){
+  var s = null;
+  try { s = localStorage.getItem(claveHorarioOtro()) || localStorage.getItem('sise_horario_otro'); } catch(e){}
+  if (s) { try { cargarHorarioOtro(JSON.parse(s), false); } catch(e){} }
+}
+
+function pintarPanelOtro(){
+  var orden = [1,2,3,4,5,6,0], h = '';
+  for (var i = 0; i < orden.length; i++) {
+    var k = orden[i], x = horarioOtro[k];
+    h += '<div class="otro-fila' + (x.t ? '' : ' libre') + '" data-d="' + k + '">' +
+      '<div class="otro-top"><b>' + DIAS[k] + '</b>' +
+      '<label class="otro-trab"><input type="checkbox" data-c="t"' + (x.t ? ' checked' : '') + '> Trabajo este día</label></div>' +
+      '<input type="time" data-c="ini" value="' + x.ini + '"' + (x.t ? '' : ' disabled') + ' aria-label="Entrada ' + DIAS[k] + '">' +
+      '<input type="time" data-c="fin" value="' + x.fin + '"' + (x.t ? '' : ' disabled') + ' aria-label="Salida ' + DIAS[k] + '">' +
+      '<select data-c="brk"' + (x.t ? '' : ' disabled') + ' aria-label="Refrigerio ' + DIAS[k] + '">' +
+        [0,30,45,60,90].map(function(m){ return '<option value="' + m + '"' + (+x.brk === m ? ' selected' : '') + '>' + (m ? m + ' min' : 'Sin refri') + '</option>'; }).join('') +
+      '</select></div>';
+  }
+  $('otroDias').innerHTML = h;
+  resumenOtro();
+}
+
+function resumenOtro(){
+  var tot = 0, dias = 0, malos = [];
+  for (var k = 0; k <= 6; k++) {
+    var x = horarioOtro[k];
+    if (!x.t) continue;
+    if (!horaValida(x.ini) || !horaValida(x.fin) || aMin(x.fin) <= aMin(x.ini)) { malos.push(DIAS[k]); continue; }
+    dias++; tot += (aMin(x.fin) - aMin(x.ini) - (+x.brk || 0)) / 60;
+  }
+  $('otroResumen').textContent = dias + (dias === 1 ? ' día' : ' días') + ' · ' + tot.toFixed(1) + ' h efectivas por semana';
+  var err = $('otroError');
+  if (malos.length) {
+    err.innerHTML = '<b>Revisa ' + malos.join(', ') + ':</b> la salida tiene que ser después de la entrada. Mientras tanto ese día se toma como descanso.';
+    err.style.display = '';
+  } else if (tot > 48) {
+    err.innerHTML = '<b>Tu semana suma más de 48 horas efectivas</b>, que es el tope legal. Revisa si tu horario está bien.';
+    err.style.display = '';
+  } else err.style.display = 'none';
+}
+
+var timerHorarioOtro = null;
+function guardarHorarioOtro(){
+  armarJornadaOtro();
+  resumenOtro();
+  try { localStorage.setItem(claveHorarioOtro(), JSON.stringify(horarioOtro)); } catch(e){}
+  previa();
+  // también en el perfil, para que lo tengas en cualquier dispositivo
+  clearTimeout(timerHorarioOtro);
+  timerHorarioOtro = setTimeout(function(){
+    if (sesion && FIREBASE_LISTO && typeof usuariosCol !== 'undefined') {
+      usuariosCol.doc(sesion.clave).set({horarioPersonal: horarioOtro}, {merge:true}).catch(function(){});
+    }
+  }, 800);
+}
+
+function alCambiarPanelOtro(e){
+  var el = e.target, fila = el.closest ? el.closest('.otro-fila') : null;
+  if (!fila || !el.getAttribute('data-c')) return;
+  var k = +fila.getAttribute('data-d'), c = el.getAttribute('data-c');
+  if (c === 't') {
+    horarioOtro[k].t = el.checked;
+    fila.classList.toggle('libre', !el.checked);
+    var campos = fila.querySelectorAll('input[type=time],select');
+    for (var i = 0; i < campos.length; i++) campos[i].disabled = !el.checked;
+  } else if (c === 'brk') horarioOtro[k].brk = +el.value;
+  else horarioOtro[k][c] = el.value;
+  guardarHorarioOtro();
+}
+$('otroDias').addEventListener('change', alCambiarPanelOtro);
+$('otroDias').addEventListener('input', alCambiarPanelOtro);
+$('otroCopiar').onclick = function(){
+  for (var k = 2; k <= 5; k++) horarioOtro[k] = JSON.parse(JSON.stringify(horarioOtro[1]));
+  pintarPanelOtro();
+  guardarHorarioOtro();
+};
+
+function mostrarPanelOtro(){
+  $('otroPanel').style.display = $('turno').value === 'otro' ? '' : 'none';
+}
+$('turno').addEventListener('change', mostrarPanelOtro);
+
+armarJornadaOtro();
+leerHorarioLocal();
+pintarPanelOtro();
+
 var ids = ['fecha','ent','sal','turno','sueldo','afp','refri','feriado','ddesc','sust'];
 for (var i = 0; i < ids.length; i++) {
   $(ids[i]).addEventListener('change', previa);
   $(ids[i]).addEventListener('input', previa);
 }
 $('fecha').value = fechaHoyLocal();
+mostrarPanelOtro();
 previa();     // la calculadora del día funciona aunque Firebase no cargue
 
 // esto se ejecuta cuando Firestore ya está listo (venga del CDN que venga)
