@@ -353,6 +353,7 @@ tr:hover .pos{transform:scale(1.15)}
 tr:hover .tag{transform:translateY(-1px)}
 .tag.am{background:var(--ambar);color:var(--tinta-mas)}
 .tag.pm{background:var(--azul);color:#fff}
+.tag.front{background:var(--teal);color:#fff}
 .tag.t25{background:var(--teal);color:#fff}
 .tag.t35{background:var(--azul);color:#fff}
 .tag.dsc{background:var(--morado);color:#fff}
@@ -585,6 +586,7 @@ tbody tr.lider td{background:#FFF4CC!important}
 .tag{border-radius:99px!important;font-weight:900}
 .tag.am{background:#FFF4CC!important;color:#9A6B00!important}
 .tag.pm{background:#DDF4FF!important;color:#0B5F8A!important}
+.tag.front{background:#DFF7EC!important;color:#0E7A4E!important}
 .rojo{color:#B4002F!important}
 
 /* login */
@@ -697,6 +699,7 @@ tbody tr.total td{background:#26211F!important}
 .barra i{background:#FF0E49!important;box-shadow:inset 0 4px 0 rgba(255,255,255,.28)!important}
 .tag.am{background:rgba(255,200,0,.18)!important;color:#FFD04A!important}
 .tag.pm{background:rgba(28,176,246,.18)!important;color:#7FD0FB!important}
+.tag.front{background:rgba(46,204,140,.18)!important;color:#7FE3B8!important}
 .vacio{color:#A39A90}
 
 /* banner y avisos animados */
@@ -920,7 +923,7 @@ tbody tr:hover .pos{transform:scale(1.18) rotate(-8deg)}
     </div>
     <div class="sello">
       <b>Horas Extra</b>
-      <span>Registro · Turno AM / PM</span>
+      <span>Registro · Turno AM / PM / Front</span>
     </div>
   </div>
 </header>
@@ -974,6 +977,7 @@ tbody tr:hover .pos{transform:scale(1.18) rotate(-8deg)}
             <option value="" selected>— Elige tu turno —</option>
             <option value="pm">Tarde</option>
             <option value="am">Mañana</option>
+            <option value="front">Front</option>
           </select>
         </div>
       </div>
@@ -1159,13 +1163,15 @@ tbody tr:hover .pos{transform:scale(1.18) rotate(-8deg)}
     <h3>Horarios configurados</h3>
     <div class="tabla">
       <table>
-        <thead><tr><th>Día</th><th>Turno mañana</th><th>Turno tarde</th><th>Refrigerio</th><th class="num">Horas efectivas</th></tr></thead>
+        <thead><tr><th>Día</th><th>Turno mañana</th><th>Turno tarde</th><th>Front</th><th>Refrigerio</th><th class="num">Horas efectivas</th></tr></thead>
         <tbody id="tbHor"></tbody>
       </table>
     </div>
     <div class="aviso w">
       <b>Sábados y domingos no hay refrigerio.</b> De lunes a viernes se descuenta 1 hora
       en ambos turnos. La semana suma <b>48 horas efectivas</b> (8.5 × 5 + 5.5), el tope legal.<br><br>
+      <b>Front:</b> de lunes a sábado de 09:00 a 18:00, con 1 hora de refrigerio todos esos días
+      (8 h × 6 = <b>48 horas efectivas</b>). El domingo es su descanso: si lo trabaja, se calcula como día de descanso trabajado.<br><br>
       <b>Domingos rotativos:</b> el contact atiende de lunes a domingo. Quien trabaja un domingo descansa el sábado de esa semana. Si trabajas en tu día de descanso, marca «Trabajé en mi día de descanso» al registrar.
     </div>
   </div>
@@ -1222,6 +1228,7 @@ tbody tr:hover .pos{transform:scale(1.18) rotate(-8deg)}
         <select id="perfilTurno">
           <option value="pm" selected>Tarde</option>
           <option value="am">Mañana</option>
+          <option value="front">Front</option>
         </select>
       </div>
       <div class="aviso w" id="perfilMsg" style="display:none"></div>
@@ -1315,14 +1322,23 @@ var LV_PM = {ini:'11:30', fin:'21:00', brk:60};
 var SAB = {ini:'08:00', fin:'13:30', brk:0};   // sábado: mismo horario en ambos turnos
 var DOM = {ini:'09:00', fin:'14:30', brk:0};   // domingo rotativo: quien lo trabaja descansa el sábado
 
+/* FRONT: 09:00 a 18:00 de lunes a sábado, con 1 h de refrigerio (8 h × 6 = 48 h).
+   El domingo es su descanso: si trabaja ese día se calcula como día de descanso trabajado. */
+var LS_FRONT  = {ini:'09:00', fin:'18:00', brk:60};
+var DOM_FRONT = {ini:'09:00', fin:'18:00', brk:60, libre:true};
+
 var JORNADAS = {
   am: {1:LV_AM, 2:LV_AM, 3:LV_AM, 4:LV_AM, 5:LV_AM,
        6:SAB,
        0:DOM},
   pm: {1:LV_PM, 2:LV_PM, 3:LV_PM, 4:LV_PM, 5:LV_PM,
        6:SAB,
-       0:DOM}
+       0:DOM},
+  front: {1:LS_FRONT, 2:LS_FRONT, 3:LS_FRONT, 4:LS_FRONT, 5:LS_FRONT,
+          6:LS_FRONT,
+          0:DOM_FRONT}
 };
+var NOMBRE_TURNO = {am:'Mañana', pm:'Tarde', front:'Front'};
 
 var DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 
@@ -1844,6 +1860,7 @@ function trabajoDomingoDespues(iso){
 function calcular(d){
   var w = dow(d.fecha);
   var j = JORNADAS[d.turno][w];
+  if (j.libre) d.ddesc = true;                 // Front: el domingo es su día de descanso
   var descanso = !!d.ddesc || !!d.feriado;     // tu día de descanso o un feriado trabajado
   var rest100  = descanso && !d.sust;          // sin descanso sustitutorio → sobretasa 100%
 
@@ -1853,14 +1870,15 @@ function calcular(d){
   var r = {dia:DIAS[w], w:w, jor:j, descanso:descanso,
            h25:0, h35:0, hDesc:0, antes:0, despues:0, refri:0, avisos:[]};
 
+  if (j.libre) r.avisos.push('📅 El turno Front no trabaja los domingos: se toma como día de descanso trabajado.');
   if (rest100) {
     // Día de descanso o feriado trabajado sin compensación: todo el tiempo va al 100%.
     r.hDesc = (fin - ini) / 60;
     r.avisos.push('Sin descanso sustitutorio: pago del día + sobretasa 100% (D.Leg. 713).');
   } else {
     if (descanso) r.avisos.push('Con descanso sustitutorio: se compensa con otro día libre, sin sobretasa. Solo lo que esté fuera de tu horario cuenta como sobretiempo.');
-    if (w === 0 && !descanso) r.avisos.push('📅 Domingo rotativo: al trabajar este domingo, tu descanso de la semana es el sábado.');
-    if (w === 6 && !descanso && sesion && trabajoDomingoDespues(d.fecha))
+    if (w === 0 && !descanso && d.turno !== 'front') r.avisos.push('📅 Domingo rotativo: al trabajar este domingo, tu descanso de la semana es el sábado.');
+    if (w === 6 && !descanso && d.turno !== 'front' && sesion && trabajoDomingoDespues(d.fecha))
       r.avisos.push('📅 Ya registraste el domingo de este fin de semana, así que este sábado es tu descanso. Si trabajaste, marca «Trabajé en mi día de descanso».');
     r.antes   = Math.max(0, aMin(j.ini) - ini);
     r.despues = Math.max(0, fin - aMin(j.fin));
@@ -1925,8 +1943,10 @@ function renderCalculo(d, opts){
   }
 
   var j = JORNADAS[d.turno][dow(d.fecha)];
-  $('horario').value = DIAS[dow(d.fecha)] + ' · ' + j.ini + ' a ' + j.fin +
-                       (j.brk ? ' (refrigerio ' + j.brk + ' min)' : ' (sin refrigerio)');
+  $('horario').value = j.libre
+    ? DIAS[dow(d.fecha)] + ' · día de descanso (Front trabaja de lunes a sábado, 09:00 a 18:00)'
+    : DIAS[dow(d.fecha)] + ' · ' + j.ini + ' a ' + j.fin +
+      (j.brk ? ' (refrigerio ' + j.brk + ' min)' : ' (sin refrigerio)');
 
   var r = calcular(d), p = pagar(r, d.sueldo, d.sust);
   var ta = TASAS[d.afp], desc = p.bruto * ta.t, neto = p.bruto - desc, k = 0, h = '';
@@ -2232,7 +2252,7 @@ function pintar(){
       '<td><b>' + esc(e.nombre) + '</b>' +
         (sesion && e.claveNombre === sesion.clave
           ? ' <span class="tag" style="background:var(--teal);color:#fff">Tú</span>' : '') + '</td>' +
-      '<td><span class="tag ' + e.turno + '">' + (e.turno === 'am' ? 'Mañana' : 'Tarde') + '</span></td>' +
+      '<td><span class="tag ' + e.turno + '">' + (NOMBRE_TURNO[e.turno] || 'Tarde') + '</span></td>' +
       '<td class="num">' + e.dias + '</td>' +
       '<td class="num">' + e.h25.toFixed(2) + '</td>' +
       '<td class="num">' + e.h35.toFixed(2) + '</td>' +
@@ -2336,19 +2356,23 @@ function pintar(){
 (function(){
   var orden = [1,2,3,4,5,6,0], h = '';
   for (var i = 0; i < orden.length; i++) {
-    var d = orden[i], a = JORNADAS.am[d], p = JORNADAS.pm[d];
+    var d = orden[i], a = JORNADAS.am[d], p = JORNADAS.pm[d], fr = JORNADAS.front[d];
     var ef = ((aMin(a.fin) - aMin(a.ini) - a.brk) / 60).toFixed(1);
+    var efF = fr.libre ? '0.0' : ((aMin(fr.fin) - aMin(fr.ini) - fr.brk) / 60).toFixed(1);
     h += '<tr style="animation-delay:' + (i * 55) + 'ms">' +
       '<td><b>' + (d === 1 ? 'Lunes a viernes' : DIAS[d]) + '</b>' +
         (d === 0 ? ' <span class="tag dsc">Rotativo</span>' : '') + '</td>' +
       (a.ini === p.ini && a.fin === p.fin
         ? '<td colspan="2" style="text-align:center"><b>Ambos turnos</b> · ' + a.ini + ' – ' + a.fin + '</td>'
         : '<td>' + a.ini + ' – ' + a.fin + '</td><td>' + p.ini + ' – ' + p.fin + '</td>') +
-      '<td>' + (a.brk ? a.brk + ' min' : '<b>sin refrigerio</b>') + '</td>' +
-      '<td class="num"><b>' + ef + '</b></td></tr>';
+      '<td>' + (fr.libre ? '<span class="tag dsc">Descanso</span>' : fr.ini + ' – ' + fr.fin) + '</td>' +
+      '<td>' + (a.brk ? a.brk + ' min' : '<b>sin refrigerio</b>') +
+        (!fr.libre && fr.brk !== a.brk ? '<br><span style="opacity:.75">Front: ' + fr.brk + ' min</span>' : '') + '</td>' +
+      '<td class="num"><b>' + ef + '</b>' +
+        (efF !== ef ? '<br><span style="opacity:.75">Front: ' + efF + '</span>' : '') + '</td></tr>';
     if (d === 1) i += 4;                       // lunes a viernes en una sola fila
   }
-  h += '<tr class="total"><td colspan="4"><b>TOTAL SEMANAL (lunes a sábado)</b></td>' +
+  h += '<tr class="total"><td colspan="5"><b>TOTAL SEMANAL (lunes a sábado)</b></td>' +
        '<td class="num rojo"><b>48.0</b></td></tr>';
   $('tbHor').innerHTML = h;
 })();
